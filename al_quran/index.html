@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#041d15" />
+  <title>Al Qur'an</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #041d15;
+      --bg-card: rgba(9, 44, 33, 0.86);
+      --bg-card-solid: #092c21;
+      --bg-elevated: #0e3d2e;
+      --gold: #d4af37;
+      --gold-soft: #f0d77b;
+      --gold-dark: #9e7c19;
+      --gold-dim: rgba(212, 175, 55, 0.22);
+      --text-main: #f4f7f5;
+      --text-muted: #9ab5aa;
+      --border: rgba(212, 175, 55, 0.28);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --recite-size: 24px;
+      --trans-size: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #0b402e 0%, var(--bg-deep) 58%, #02120d 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    canvas#particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(4, 29, 21, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(9, 44, 33, 0.94));
+      color: var(--gold-soft);
+      font-family: 'Amiri', serif;
+      font-size: 19px;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.26);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      letter-spacing: 0.3px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+      font-size: 15px;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 16px;
+      animation: fadeUp 0.28s ease;
+    }
+    .view.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--gold-soft);
+    }
+    .sync-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* Resume Hero Card */
+    .hero-card {
+      background: linear-gradient(135deg, #0d4734 0%, #06281d 100%);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "۞";
+      position: absolute;
+      right: -14px;
+      bottom: -28px;
+      font-size: 112px;
+      color: rgba(212, 175, 55, 0.09);
+      pointer-events: none;
+    }
+    .hero-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: #fff;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #031911;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.18s ease;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+      font-family: inherit;
+    }
+    .btn-gold:active { transform: scale(0.96); }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-outline {
+      background: rgba(9, 44, 33, 0.72);
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn-outline:active { transform: scale(0.96); border-color: var(--gold); }
+    .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .stat-val {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-soft));
+      width: 0%;
+      transition: width 0.45s ease;
+      border-radius: 99px;
+    }
+
+    /* Search */
+    .search-box {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      color: var(--text-main);
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-box::placeholder { color: rgba(154, 181, 170, 0.72); }
+    .search-box:focus { border-color: var(--gold); }
+
+    /* Surah & Bookmark List Items */
+    .surah-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .surah-item:active { transform: scale(0.98); border-color: var(--gold); }
+    .surah-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+    .surah-num {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.09);
+    }
+    .surah-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .surah-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .surah-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cached-dot {
+      font-size: 10px;
+      font-weight: 700;
+      color: #7ee2b8;
+      background: rgba(126, 226, 184, 0.12);
+      border: 1px solid rgba(126, 226, 184, 0.3);
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+    .done-dot {
+      font-size: 10px;
+      font-weight: 700;
+      color: #031911;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      border: 1px solid var(--gold);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    /* Reader View */
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+    }
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #031911;
+    }
+
+    .surah-banner {
+      text-align: center;
+      padding: 18px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(180deg, rgba(13, 71, 52, 0.9), rgba(4, 29, 21, 0.94));
+      margin-bottom: 16px;
+    }
+    .surah-banner h2 {
+      margin: 0;
+      color: var(--gold-soft);
+      font-size: 21px;
+    }
+    .surah-banner-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .bismillah {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      color: #fff;
+      font-size: 17px;
+      margin: 10px 0 12px;
+      opacity: 0.95;
+    }
+    .listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 99px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .ayah-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 18px;
+      padding: 17px;
+      margin-bottom: 13px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .ayah-card.last-read {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.16);
+    }
+    .ayah-card.completed-card {
+      border-color: rgba(126, 226, 184, 0.45);
+      background: linear-gradient(180deg, rgba(13, 66, 48, 0.88), rgba(9, 44, 33, 0.88));
+    }
+    .ayah-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ayah-badge {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .ayah-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .mini-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-btn.active {
+      color: var(--gold-soft);
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.15);
+    }
+    .ayah-recite {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: var(--recite-size);
+      line-height: 1.78;
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .ayah-meaning {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: var(--trans-size);
+      line-height: 1.65;
+      color: #cde0d8;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      padding-top: 10px;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .nav-row button {
+      flex: 1;
+    }
+
+    /* Filter Chips for Hadees */
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .chip-btn.active {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #031911;
+      border-color: var(--gold);
+    }
+
+    .type-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Panels in Settings */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--gold-soft);
+    }
+    .slider-row {
+      margin-bottom: 14px;
+    }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+    }
+    input[type="time"], input[type="number"] {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    /* 6-Tab Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      background: rgba(4, 29, 21, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 8px 2px 12px;
+      z-index: 30;
+    }
+    .nav-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 9.5px;
+      cursor: pointer;
+      padding: 4px 0;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .nav-btn.active {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      width: 18px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-soft), var(--gold-dark));
+    }
+    .nav-icon {
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #0f4735;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">ق</div>
+        <h1>Al Qur'an</h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnQuickResume" title="Continue Reading">▶</button>
+        <button class="icon-btn" id="btnOpenSettings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-label">Last Read</div>
+        <h2 class="hero-title" id="resumeTitle">Al-Fatihah</h2>
+        <div class="hero-sub" id="resumeSub">Surah 1 • Ayah 1</div>
+        <button class="btn-gold" id="btnResumeHero">Continue Reading →</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" id="streakVal">0</div>
+          <div class="stat-lbl">Day Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="goalVal">0 / 10</div>
+          <div class="stat-lbl">Today's Ayahs</div>
+          <div class="progress-bar"><div class="progress-fill" id="goalFill"></div></div>
+        </div>
+      </div>
+
+      <input type="text" class="search-box" id="homeSearch" placeholder="Quick search Surah name or number..." />
+      <div id="homeSurahList"></div>
+    </section>
+
+    <!-- 2. ALL SURAHS VIEW -->
+    <section id="view-surahs" class="view">
+      <div class="section-head">
+        <h2>All Surahs</h2>
+        <span class="sync-pill" id="surahsCachedPill">4 / 114 Saved</span>
+      </div>
+      <input type="text" class="search-box" id="searchAllSurah" placeholder="Search all 114 Surahs..." />
+      <div id="allSurahList"></div>
+    </section>
+
+    <!-- 3. READER VIEW -->
+    <section id="view-reader" class="view">
+      <div class="reader-toolbar">
+        <button class="btn-outline" id="btnBackSurahs">← Surahs</button>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modeScroll">Scroll</button>
+          <button class="mode-btn" id="modeFocus">Focus</button>
+        </div>
+      </div>
+      <div id="readerContent"></div>
+    </section>
+
+    <!-- 4. HADEES VIEW -->
+    <section id="view-hadees" class="view">
+      <div class="section-head">
+        <h2>Sahih Hadees</h2>
+        <span class="sync-pill" id="hadeesCountPill">14 Loaded</span>
+      </div>
+
+      <input type="text" class="search-box" id="searchHadees" placeholder="Search Hadees, category, or number..." />
+
+      <div class="filter-chips" id="hadeesChips">
+        <button class="chip-btn active" data-filter="all">All</button>
+        <button class="chip-btn" data-filter="Bukhari">Bukhari</button>
+        <button class="chip-btn" data-filter="Muslim">Muslim</button>
+        <button class="chip-btn" data-filter="completed">Completed</button>
+        <button class="chip-btn" data-filter="bookmarked">Bookmarked</button>
+      </div>
+
+      <div class="panel" style="padding:12px 14px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="hadeesSyncStatus" style="font-size:12px; color:var(--text-muted);">Authentic Sahih collections ready</span>
+          <button class="btn-outline" id="btnSyncHadees" style="padding:7px 12px; font-size:12px;">Sync More Sahih Hadees</button>
+        </div>
+      </div>
+
+      <div id="hadeesList"></div>
+    </section>
+
+    <!-- 5. BOOKMARKS VIEW -->
+    <section id="view-bookmarks" class="view">
+      <div class="section-head">
+        <h2>Bookmarks</h2>
+      </div>
+      <div id="bookmarksList"></div>
+    </section>
+
+    <!-- 6. SETTINGS VIEW -->
+    <section id="view-settings" class="view">
+      <div class="section-head">
+        <h2>Settings</h2>
+      </div>
+
+      <div class="panel">
+        <h3>Reading Comfort</h3>
+        <div class="slider-row">
+          <label><span>Recitation Size</span><span id="reciteSizeLbl">24px</span></label>
+          <input type="range" id="reciteSizeSlider" min="18" max="38" value="24" />
+        </div>
+        <div class="slider-row" style="margin-bottom:0;">
+          <label><span>Translation Size</span><span id="transSizeLbl">16px</span></label>
+          <input type="range" id="transSizeSlider" min="13" max="28" value="16" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Daily Goal & Reminder</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:13px; color:var(--text-muted);">Daily Ayah Goal</span>
+          <input type="number" id="dailyGoalInput" min="1" max="200" value="10" style="width:82px;" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:13px; color:var(--text-muted);">Reminder Time</span>
+          <input type="time" id="reminderTime" value="20:00" />
+        </div>
+        <button class="btn-outline" id="btnEnableReminder" style="width:100%;">Enable Daily Reminder</button>
+      </div>
+
+      <div class="panel">
+        <h3>Offline Library</h3>
+        <p style="font-size:13px; color:var(--text-muted); margin:0 0 12px; line-height:1.5;">
+          Saved on device: <strong id="loadedCount" style="color:var(--gold-soft);">4 / 114</strong> Surahs. Sync all chapters once for complete offline reading.
+        </p>
+
+        <div id="syncStatusText" style="font-size:12.5px; color:var(--gold-soft); margin-bottom:6px; min-height:18px;"></div>
+        <div class="progress-bar" style="margin-top:0; margin-bottom:14px;">
+          <div class="progress-fill" id="syncProgressFill"></div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <button class="btn-gold" id="btnSyncAll" style="flex:1;">Sync All 114 Surahs Offline</button>
+          <button class="btn-outline" id="btnCancelSync" style="display:none;">Pause Sync</button>
+        </div>
+
+        <input type="file" id="jsonFileInput" accept=".json" style="display:none;" />
+        <div style="display:flex; gap:10px; flex-wrap:wrap; border-top:1px solid rgba(212,175,55,0.14); padding-top:12px;">
+          <button class="btn-outline" id="btnTriggerImport" style="flex:1;">Import JSON</button>
+          <button class="btn-outline" id="btnExportData" style="flex:1;">Export Backup</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6-Tab Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+    <button class="nav-btn" data-view="surahs"><span class="nav-icon">☰</span><span>Surahs</span></button>
+    <button class="nav-btn" data-view="reader"><span class="nav-icon">📖</span><span>Read</span></button>
+    <button class="nav-btn" data-view="hadees"><span class="nav-icon">📜</span><span>Hadees</span></button>
+    <button class="nav-btn" data-view="bookmarks"><span class="nav-icon">🔖</span><span>Bookmarks</span></button>
+    <button class="nav-btn" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+  </nav>
+
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var API_BASE = 'https://api.alquran.cloud/v1';
+      var KEYS = {
+        data: 'alquran_cache_v4',
+        hadees: 'alquran_hadees_v4',
+        state: 'alquran_state_v4'
+      };
+
+      // Complete 114 Surah metadata: [number, name, ayahCount]
+      var SURAH_META = [
+        [1,'Al-Fatihah',7],[2,'Al-Baqarah',286],[3,'Ali Imran',200],[4,'An-Nisa',176],[5,'Al-Maidah',120],
+        [6,'Al-Anam',165],[7,'Al-Araf',206],[8,'Al-Anfal',75],[9,'At-Tawbah',129],[10,'Yunus',109],
+        [11,'Hud',123],[12,'Yusuf',111],[13,'Ar-Rad',43],[14,'Ibrahim',52],[15,'Al-Hijr',99],
+        [16,'An-Nahl',128],[17,'Al-Isra',111],[18,'Al-Kahf',110],[19,'Maryam',98],[20,'Taha',135],
+        [21,'Al-Anbiya',112],[22,'Al-Hajj',78],[23,'Al-Muminun',118],[24,'An-Nur',64],[25,'Al-Furqan',77],
+        [26,'Ash-Shuara',227],[27,'An-Naml',93],[28,'Al-Qasas',88],[29,'Al-Ankabut',69],[30,'Ar-Rum',60],
+        [31,'Luqman',34],[32,'As-Sajdah',30],[33,'Al-Ahzab',73],[34,'Saba',54],[35,'Fatir',45],
+        [36,'Ya-Sin',83],[37,'As-Saffat',182],[38,'Sad',88],[39,'Az-Zumar',75],[40,'Ghafir',85],
+        [41,'Fussilat',54],[42,'Ash-Shura',53],[43,'Az-Zukhruf',89],[44,'Ad-Dukhan',59],[45,'Al-Jathiyah',37],
+        [46,'Al-Ahqaf',35],[47,'Muhammad',38],[48,'Al-Fath',29],[49,'Al-Hujurat',18],[50,'Qaf',45],
+        [51,'Adh-Dhariyat',60],[52,'At-Tur',49],[53,'An-Najm',62],[54,'Al-Qamar',55],[55,'Ar-Rahman',78],
+        [56,'Al-Waqiah',96],[57,'Al-Hadid',29],[58,'Al-Mujadila',22],[59,'Al-Hashr',24],[60,'Al-Mumtahanah',13],
+        [61,'As-Saff',14],[62,'Al-Jumuah',11],[63,'Al-Munafiqun',11],[64,'At-Taghabun',18],[65,'At-Talaq',12],
+        [66,'At-Tahrim',12],[67,'Al-Mulk',30],[68,'Al-Qalam',52],[69,'Al-Haqqah',52],[70,'Al-Maarij',44],
+        [71,'Nuh',28],[72,'Al-Jinn',28],[73,'Al-Muzzammil',20],[74,'Al-Muddaththir',56],[75,'Al-Qiyamah',40],
+        [76,'Al-Insan',31],[77,'Al-Mursalat',50],[78,'An-Naba',40],[79,'An-Naziat',46],[80,'Abasa',42],
+        [81,'At-Takwir',29],[82,'Al-Infitar',19],[83,'Al-Mutaffifin',36],[84,'Al-Inshiqaq',25],[85,'Al-Buruj',22],
+        [86,'At-Tariq',17],[87,'Al-Ala',19],[88,'Al-Ghashiyah',26],[89,'Al-Fajr',30],[90,'Al-Balad',20],
+        [91,'Ash-Shams',15],[92,'Al-Layl',21],[93,'Ad-Duhaa',11],[94,'Ash-Sharh',8],[95,'At-Tin',8],
+        [96,'Al-Alaq',19],[97,'Al-Qadr',5],[98,'Al-Bayyinah',8],[99,'Az-Zalzalah',8],[100,'Al-Adiyat',11],
+        [101,'Al-Qariah',11],[102,'At-Takathur',8],[103,'Al-Asr',3],[104,'Al-Humazah',9],[105,'Al-Fil',5],
+        [106,'Quraysh',4],[107,'Al-Maun',7],[108,'Al-Kawthar',3],[109,'Al-Kafirun',6],[110,'An-Nasr',3],
+        [111,'Al-Masad',5],[112,'Al-Ikhlas',4],[113,'Al-Falaq',5],[114,'An-Nas',6]
+      ];
+
+      // Pre-loaded offline starter Surahs (1, 112, 113, 114) — never overwritten by sync
+      var DEFAULT_QURAN = {
+        1: {
+          surahNumber: 1,
+          name: 'Al-Fatihah',
+          ayahs: [
+            { number: 1, text: 'బిస్మిల్లాహిర్ రహ్మానిర్ రహీమ్', translation: 'అల్లాహ్ కే నామ్ సే, జో బడా మెహర్బాన్ నిహాయత్ రహమ్ వాలా హై' },
+            { number: 2, text: 'అల్హమ్దులిల్లాహి రబ్బిల్ ఆలమీన్', translation: 'తమామ్ తారీఫేం అల్లాహ్ కే లియే హైం జో సారే ఆలమ్ కా పర్వర్దిగార్ హై' },
+            { number: 3, text: 'అర్రహ్మానిర్ రహీమ్', translation: 'బడా మెహర్బాన్, నిహాయత్ రహమ్ కర్నే వాలా' },
+            { number: 4, text: 'మాలికి యౌమిద్దీన్', translation: 'రోజె జజా (ఖియామత్ కే దిన్) కా మాలిక్' },
+            { number: 5, text: 'ఇయ్యాక నఅ్‌బుదు వ ఇయ్యాక నస్తఈన్', translation: 'హమ్ తేరీ హీ ఇబాదత్ కర్తే హైం ఔర్ తుఝీ సే మదద్ మాంగ్తే హైం' },
+            { number: 6, text: 'ఇహ్దినస్ సిరాతల్ ముస్తఖీమ్', translation: 'హమేం సీధా రాస్తా దిఖా' },
+            { number: 7, text: 'సిరాతల్లజీన అన్అమ్త అలైహిమ్, గైరిల్ మగ్దూబి అలైహిమ్ వలద్దాల్లీన్', translation: 'ఉన్ లోగోం కా రాస్తా జిన్ పర్ తూనే ఇనామ్ కియా, న కే ఉన్కా జిన్ పర్ తేరా గజబ్ నాజిల్ హువా ఔర్ న భట్కే హువోం కా' }
+          ]
+        },
+        112: {
+          surahNumber: 112,
+          name: 'Al-Ikhlas',
+          ayahs: [
+            { number: 1, text: 'ఖుల్ హువల్లాహు అహద్', translation: 'కహ్ దీజియే కే వో అల్లాహ్ ఏక్ హై' },
+            { number: 2, text: 'అల్లాహుస్ సమద్', translation: 'అల్లాహ్ బేనియాజ్ హై' },
+            { number: 3, text: 'లమ్ యలిద్ వ లమ్ యూలద్', translation: 'న ఉస్ సే కోయీ పైదా హువా ఔర్ న వో కిసీ సే పైదా హువా' },
+            { number: 4, text: 'వ లమ్ యకున్ లహూ కుఫువన్ అహద్', translation: 'ఔర్ ఉస్ కే బరాబర్ కా కోయీ నహీం హై' }
+          ]
+        },
+        113: {
+          surahNumber: 113,
+          name: 'Al-Falaq',
+          ayahs: [
+            { number: 1, text: 'ఖుల్ అఊజు బిరబ్బిల్ ఫలఖ్', translation: 'కహ్ దీజియే కే మైం సుబహ్ కే రబ్ కీ పనాహ్ మాంగ్తా హూం' },
+            { number: 2, text: 'మిన్ షర్రి మా ఖలఖ్', translation: 'హర్ ఉస్ చీజ్ కీ బురాయీ సే జో ఉస్నే పైదా కీ హై' },
+            { number: 3, text: 'వ మిన్ షర్రి గాసిఖిన్ ఇజా వఖబ్', translation: 'ఔర్ రాత్ కే అంధేరే కీ బురాయీ సే జబ్ వో ఛా జాయే' },
+            { number: 4, text: 'వ మిన్ షర్రిన్ నఫ్ఫాసాతి ఫిల్ ఉఖద్', translation: 'ఔర్ గిరహోం మేం ఫూంక్నే వాలియోం కీ బురాయీ సే' },
+            { number: 5, text: 'వ మిన్ షర్రి హాసిదిన్ ఇజా హసద్', translation: 'ఔర్ హసద్ కర్నే వాలే కీ బురాయీ సే జబ్ వో హసద్ కరే' }
+          ]
+        },
+        114: {
+          surahNumber: 114,
+          name: 'An-Nas',
+          ayahs: [
+            { number: 1, text: 'ఖుల్ అఊజు బిరబ్బిన్నాస్', translation: 'కహ్ దీజియే కే మైం ఇన్సానోం కే రబ్ కీ పనాహ్ మాంగ్తా హూం' },
+            { number: 2, text: 'మలికిన్నాస్', translation: 'ఇన్సానోం కే బాద్షాహ్ కీ' },
+            { number: 3, text: 'ఇలాహిన్నాస్', translation: 'ఇన్సానోం కే మాబూద్ కీ' },
+            { number: 4, text: 'మిన్ షర్రిల్ వస్వాసిల్ ఖన్నాస్', translation: 'వస్వసా డాల్నే వాలే కీ బురాయీ సే జో పీఛే హట్ జానే వాలా హై' },
+            { number: 5, text: 'అల్లజీ యువస్విసు ఫీ సుదూరిన్నాస్', translation: 'జో లోగోం కే సీనోం మేం వస్వసే డాల్తా హై' },
+            { number: 6, text: 'మినల్ జిన్నతి వన్నాస్', translation: 'జిన్నాతోం మేం సే హో యా ఇన్సానోం మేం సే' }
+          ]
+        }
+      };
+
+      // Pre-loaded authentic Sahih Hadees entries
+      var DEFAULT_HADEES = [
+        { id: 'bukhari-1', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 1, category: 'Niyat', text: 'ఇన్నమల్ ఆమాలు బిన్నియ్యాత్, వ ఇన్నమా లికుల్లి ఇమ్రియిన్ మా నవా.', translation: 'అమలోం కా దారోమదార్ నియ్యతోం పర్ హై, ఔర్ హర్ షఖ్స్ కో వహీ మిలేగా జిస్కీ ఉస్నే నియ్యత్ కీ.' },
+        { id: 'bukhari-10', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 10, category: 'Akhlaq', text: 'అల్ ముస్లిము మన్ సలిమల్ ముస్లిమూన మిన్ లిసానిహి వ యదిహి.', translation: 'సచ్చా ముసల్మాన్ వో హై జిస్కీ జుబాన్ ఔర్ హాథ్ సే దూస్రే ముసల్మాన్ మహఫూజ్ రహేం.' },
+        { id: 'bukhari-13', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 13, category: 'Iman', text: 'లా యుఅ్మిను అహదుకుమ్ హత్తా యుహిబ్బ లిఅఖీహి మా యుహిబ్బు లినఫ్సిహి.', translation: 'తుమ్ మేం సే కోయీ కామిల్ మోమిన్ నహీం హో సక్తా జబ్ తక్ వో అప్నే భాయీ కే లియే వహీ పసంద్ న కరే జో అప్నే లియే పసంద్ కర్తా హై.' },
+        { id: 'bukhari-52', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 52, category: 'Akhlaq', text: 'అలా వ ఇన్న ఫిల్ జసది ముద్గతన్, ఇజా సలహత్ సలహల్ జసదు కుల్లుహు, అలా వ హియల్ ఖల్బ్.', translation: 'జిస్మ్ మేం ఏక్ గోష్త్ కా తుక్డా హై; అగర్ వో దురుస్ట్ హో తో సారా జిస్మ్ దురుస్ట్ రహ్తా హై. వో దిల్ హై.' },
+        { id: 'bukhari-69', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 69, category: 'Mercy', text: 'యస్సిరూ వ లా తుఅస్సిరూ, వ బష్షిరూ వ లా తునఫ్ఫిరూ.', translation: 'ఆసానీ పైదా కరో ఔర్ ముష్కిల్ మత్ బనావో, ఖుషఖబ్రీ దో ఔర్ నఫ్రత్ మత్ ఫైలావో.' },
+        { id: 'bukhari-71', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 71, category: 'Knowledge', text: 'మన్ యురిదిల్లాహు బిహి ఖైరన్ యుఫఖ్ఖిహ్‌హు ఫీద్దీన్.', translation: 'అల్లాహ్ జిస్ కే సాథ్ భలాయీ కా ఇరాదా కర్తా హై, ఉసే దీన్ కీ సమఝ్ అతా ఫర్మాతా హై.' },
+        { id: 'bukhari-5027', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 5027, category: 'Knowledge', text: 'ఖైరుకుమ్ మన్ తఅల్లమల్ ఖుర్ఆన వ అల్లమహు.', translation: 'తుమ్ మేం సే బెహతరీన్ వో హై జో ఖుర్ఆన్ సీఖే ఔర్ ఉసే దూస్రోం కో సిఖాయే.' },
+        { id: 'bukhari-6018', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 6018, category: 'Akhlaq', text: 'మన్ కాన యుఅ్మిను బిల్లాహి వల్ యౌమిల్ ఆఖిరి ఫల్యఖుల్ ఖైరన్ అవ్ లియస్ముత్.', translation: 'జో షఖ్స్ అల్లాహ్ ఔర్ ఆఖిరత్ కే దిన్ పర్ ఈమాన్ రఖ్తా హై, వో అచ్ఛీ బాత్ కహే యా ఖామోష్ రహే.' },
+        { id: 'bukhari-6114', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 6114, category: 'Patience', text: 'ఇన్నమష్షదీదుల్లజీ యమ్లికు నఫ్సహు ఇందల్ గదబ్.', translation: 'అస్ల్ తాఖత్వర్ వో హై జో గుస్సే కే వఖ్త్ ఖుద్ పర్ కాబూ రఖే.' },
+        { id: 'bukhari-6406', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', number: 6406, category: 'Dhikr', text: 'సుబ్హానల్లాహి వ బిహమ్దిహి, సుబ్హానల్లాహిల్ అజీమ్.', translation: 'దో కల్మే జుబాన్ పర్ హల్కే, తరాజూ మేం భారీ ఔర్ రహ్మాన్ కో బహుత్ పసంద్ హైం.' },
+        { id: 'muslim-55', collection: 'Sahih Muslim', shortName: 'Muslim', number: 55, category: 'Akhlaq', text: 'అద్దీనున్ నసీహత్.', translation: 'దీన్ ఖైర్ ఖ్వాహీ (సచ్చీ నసీహత్) కా నామ్ హై.' },
+        { id: 'muslim-223', collection: 'Sahih Muslim', shortName: 'Muslim', number: 223, category: 'Dhikr', text: 'అత్తుహూరు షత్రుల్ ఈమాన్, వల్ హమ్దులిల్లాహి తమ్లఉల్ మీజాన్.', translation: 'పాకీజగీ ఈమాన్ కా ఆధా హిస్సా హై, ఔర్ అల్హమ్దులిల్లాహ్ కహ్నా మీజాన్ కో భర్ దేతా హై.' },
+        { id: 'muslim-2564', collection: 'Sahih Muslim', shortName: 'Muslim', number: 2564, category: 'Niyat', text: 'ఇన్నల్లాహ లా యంజురు ఇలా సువరికుమ్ వ లాకిన్ యంజురు ఇలా ఖులూబికుమ్ వ ఆమాలికుమ్.', translation: 'అల్లాహ్ తుమ్హారీ సూరతోం కో నహీం, బల్కే తుమ్హారే దిలోం ఔర్ అమలోం కో దేఖ్తా హై.' },
+        { id: 'muslim-2588', collection: 'Sahih Muslim', shortName: 'Muslim', number: 2588, category: 'Charity', text: 'మా నఖసత్ సదఖతున్ మిన్ మాలిన్.', translation: 'సదఖా దేనే సే మాల్ కమ్ నహీం హోతా, ఔర్ మాఫ్ కర్నే సే ఇజ్జత్ బఢ్తీ హై.' }
+      ];
+
+      // App State
+      var quranCache = Object.assign({}, DEFAULT_QURAN);
+      var hadeesList = DEFAULT_HADEES.slice();
+      var currentHadeesFilter = 'all';
+      var isSyncingAll = false;
+      var cancelSyncRequested = false;
+
+      var state = {
+        lastSurah: 1,
+        lastAyah: 1,
+        mode: 'scroll',
+        bookmarks: [],
+        hadeesBookmarks: [],
+        completedSurahs: [],
+        completedAyahs: [],
+        completedHadees: [],
+        reciteSize: 24,
+        transSize: 16,
+        dailyGoal: 10,
+        todayCount: 0,
+        lastDate: new Date().toISOString().slice(0, 10),
+        streak: 0,
+        reminderTime: '20:00'
+      };
+
+      // Safe localStorage load
+      try {
+        var savedCache = JSON.parse(localStorage.getItem(KEYS.data) || 'null');
+        if (savedCache && typeof savedCache === 'object') {
+          quranCache = Object.assign({}, savedCache, DEFAULT_QURAN);
+        }
+        var savedHadees = JSON.parse(localStorage.getItem(KEYS.hadees) || 'null');
+        if (Array.isArray(savedHadees) && savedHadees.length) {
+          var defIds = new Set(DEFAULT_HADEES.map(function (d) { return d.id; }));
+          var extras = savedHadees.filter(function (h) { return h && h.id && !defIds.has(h.id); });
+          hadeesList = DEFAULT_HADEES.concat(extras);
+        }
+        var savedState = JSON.parse(localStorage.getItem(KEYS.state) || 'null');
+        if (savedState && typeof savedState === 'object') {
+          state = Object.assign({}, state, savedState);
+          if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
+          if (!Array.isArray(state.hadeesBookmarks)) state.hadeesBookmarks = [];
+          if (!Array.isArray(state.completedSurahs)) state.completedSurahs = [];
+          if (!Array.isArray(state.completedAyahs)) state.completedAyahs = [];
+          if (!Array.isArray(state.completedHadees)) state.completedHadees = [];
+        }
+      } catch (e) {}
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        try {
+          var el = document.getElementById('toast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          var today = new Date().toISOString().slice(0, 10);
+          if (state.lastDate !== today) {
+            state.todayCount = 0;
+            state.lastDate = today;
+          }
+          localStorage.setItem(KEYS.state, JSON.stringify(state));
+        } catch (e) {}
+        updateStatsUI();
+      }
+
+      function saveCache() {
+        try {
+          localStorage.setItem(KEYS.data, JSON.stringify(quranCache));
+        } catch (e) {
+          showToast('Device storage limit reached');
+        }
+        updateStatsUI();
+      }
+
+      function saveHadeesCache() {
+        try {
+          localStorage.setItem(KEYS.hadees, JSON.stringify(hadeesList));
+        } catch (e) {}
+        var pill = document.getElementById('hadeesCountPill');
+        if (pill) pill.textContent = hadeesList.length + ' Loaded';
+      }
+
+      function getMeta(num) {
+        var n = Number(num);
+        return SURAH_META.find(function (m) { return m[0] === n; }) || [n, 'Surah ' + n, 0];
+      }
+
+      function countCachedSurahs() {
+        var count = 0;
+        for (var i = 1; i <= 114; i++) {
+          if (quranCache[i] && Array.isArray(quranCache[i].ayahs) && quranCache[i].ayahs.length) {
+            count += 1;
+          }
+        }
+        return count;
+      }
+
+      // Improved phonetic transliteration engine for synced text
+      function convertLatinToTelugu(input) {
+        if (!input) return '';
+        var s = String(input);
+        if (/[\u0C00-\u0C7F]/.test(s)) return s;
+
+        var consonants = {
+          'kh':'ఖ','gh':'ఘ','sh':'ష','ch':'చ','th':'థ','dh':'ధ','ph':'ఫ','bh':'భ','zh':'ఝ',
+          'b':'బ','c':'క','d':'ద','f':'ఫ','g':'గ','h':'హ','j':'జ','k':'క','l':'ల','m':'మ',
+          'n':'న','p':'ప','q':'ఖ','r':'ర','s':'స','t':'త','v':'వ','w':'వ','x':'క్స్','y':'య','z':'జ'
+        };
+        var indepVowels = {
+          'aa':'ఆ','ee':'ఈ','oo':'ఊ','ai':'ఐ','au':'ఔ','ou':'ఔ',
+          'a':'అ','e':'ఎ','i':'ఇ','o':'ఒ','u':'ఉ'
+        };
+        var matras = {
+          'aa':'ా','ee':'ీ','oo':'ూ','ai':'ై','au':'ౌ','ou':'ౌ',
+          'a':'','e':'ె','i':'ి','o':'ొ','u':'ు'
+        };
+
+        var out = '';
+        var i = 0;
+        var len = s.length;
+
+        while (i < len) {
+          var two = s.slice(i, i + 2).toLowerCase();
+          var one = s[i].toLowerCase();
+
+          if (consonants[two] || consonants[one]) {
+            var cKey = consonants[two] ? two : one;
+            var cVal = consonants[cKey];
+            i += cKey.length;
+
+            var nextTwo = s.slice(i, i + 2).toLowerCase();
+            var nextOne = i < len ? s[i].toLowerCase() : '';
+            if (Object.prototype.hasOwnProperty.call(matras, nextTwo)) {
+              out += cVal + matras[nextTwo];
+              i += 2;
+            } else if (Object.prototype.hasOwnProperty.call(matras, nextOne)) {
+              out += cVal + matras[nextOne];
+              i += 1;
+            } else if (i < len && /[a-z]/i.test(s[i])) {
+              out += cVal + '్';
+            } else {
+              out += cVal;
+            }
+          } else if (indepVowels[two]) {
+            out += indepVowels[two];
+            i += 2;
+          } else if (indepVowels[one]) {
+            out += indepVowels[one];
+            i += 1;
+          } else {
+            out += s[i];
+            i += 1;
+          }
+        }
+        return out.replace(/\s+/g, ' ').trim();
+      }
+
+      function convertUrduToTelugu(input) {
+        if (!input) return '';
+        var s = String(input);
+        if (/[\u0C00-\u0C7F]/.test(s)) return s;
+        var map = {
+          'ا':'అ','آ':'ఆ','أ':'అ','إ':'ఇ','ب':'బ','پ':'ప','ت':'త','ٹ':'ట','ث':'స',
+          'ج':'జ','چ':'చ','ح':'హ','خ':'ఖ','د':'ద','ڈ':'డ','ذ':'జ','ر':'ర','ڑ':'డ',
+          'ز':'జ','ژ':'జ','س':'స','ش':'ష','ص':'స','ض':'జ','ط':'త','ظ':'జ','ع':'అ',
+          'غ':'గ','ف':'ఫ','ق':'ఖ','ک':'క','گ':'గ','ل':'ల','م':'మ','ن':'న','ں':'ం',
+          'و':'వ','ہ':'హ','ۃ':'త','ھ':'హ','ء':'','ی':'య','ے':'ఎ','َ':'','ِ':'','ُ':'','ْ':'','ّ':''
+        };
+        var out = '';
+        for (var i = 0; i < s.length; i++) {
+          var ch = s[i];
+          out += Object.prototype.hasOwnProperty.call(map, ch) ? map[ch] : ch;
+        }
+        return out.replace(/\s+/g, ' ').trim();
+      }
+
+      function applyFontSizes() {
+        document.documentElement.style.setProperty('--recite-size', state.reciteSize + 'px');
+        document.documentElement.style.setProperty('--trans-size', state.transSize + 'px');
+        document.getElementById('reciteSizeLbl').textContent = state.reciteSize + 'px';
+        document.getElementById('transSizeLbl').textContent = state.transSize + 'px';
+        document.getElementById('reciteSizeSlider').value = state.reciteSize;
+        document.getElementById('transSizeSlider').value = state.transSize;
+      }
+
+      function updateStatsUI() {
+        var meta = getMeta(state.lastSurah);
+        var cached = countCachedSurahs();
+        document.getElementById('resumeTitle').textContent = meta[1];
+        document.getElementById('resumeSub').textContent = 'Surah ' + meta[0] + ' • Ayah ' + state.lastAyah;
+        document.getElementById('streakVal').textContent = state.streak;
+        document.getElementById('goalVal').textContent = state.todayCount + ' / ' + state.dailyGoal;
+        var pct = Math.min(100, Math.round((state.todayCount / Math.max(1, state.dailyGoal)) * 100));
+        document.getElementById('goalFill').style.width = pct + '%';
+        document.getElementById('loadedCount').textContent = cached + ' / 114';
+        document.getElementById('surahsCachedPill').textContent = cached + ' / 114 Saved';
+        document.getElementById('dailyGoalInput').value = state.dailyGoal;
+        document.getElementById('reminderTime').value = state.reminderTime || '20:00';
+        if (!isSyncingAll) {
+          document.getElementById('syncProgressFill').style.width = Math.round((cached / 114) * 100) + '%';
+        }
+      }
+
+      function switchView(name) {
+        document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
+        var target = document.getElementById('view-' + name);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.view === name);
+        });
+        try {
+          if (name === 'home') renderHomeSurahs(document.getElementById('homeSearch').value);
+          if (name === 'surahs') renderAllSurahs(document.getElementById('searchAllSurah').value);
+          if (name === 'reader') renderReader();
+          if (name === 'hadees') renderHadees(document.getElementById('searchHadees').value);
+          if (name === 'bookmarks') renderBookmarks();
+        } catch (e) {}
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function buildSurahRowHtml(m) {
+        var isSaved = Boolean(quranCache[m[0]] && quranCache[m[0]].ayahs && quranCache[m[0]].ayahs.length);
+        var isDone = (state.completedSurahs || []).indexOf(m[0]) >= 0;
+        return (
+          '<div class="surah-item" data-open-surah="' + m[0] + '" data-open-ayah="1">' +
+            '<div class="surah-left">' +
+              '<div class="surah-num">' + (isDone ? '✓' : m[0]) + '</div>' +
+              '<div style="min-width:0;">' +
+                '<div class="surah-name">' + escapeHtml(m[1]) + '</div>' +
+                '<div class="surah-meta">' + m[2] + ' Ayahs' + (isDone ? ' • Completed' : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="surah-badges">' +
+              (isDone ? '<span class="done-dot">✓ Done</span>' : (isSaved ? '<span class="cached-dot">Saved</span>' : '<span style="color:var(--gold); font-size:18px;">›</span>')) +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderHomeSurahs(filterText) {
+        var list = document.getElementById('homeSurahList');
+        var q = String(filterText || '').trim().toLowerCase();
+        var items = q
+          ? SURAH_META.filter(function (m) {
+              return m[1].toLowerCase().includes(q) || String(m[0]).includes(q);
+            }).slice(0, 20)
+          : SURAH_META.filter(function (m) {
+              return m[0] === 1 || m[0] === 36 || m[0] === 55 || m[0] === 67 || m[0] >= 112;
+            });
+        if (!items.length) {
+          list.innerHTML = '<div class="empty">No matching Surah found.</div>';
+          return;
+        }
+        list.innerHTML = items.map(buildSurahRowHtml).join('');
+      }
+
+      function renderAllSurahs(filterText) {
+        var list = document.getElementById('allSurahList');
+        var q = String(filterText || '').trim().toLowerCase();
+        var items = SURAH_META.filter(function (m) {
+          return !q || m[1].toLowerCase().includes(q) || String(m[0]).includes(q);
+        });
+        if (!items.length) {
+          list.innerHTML = '<div class="empty">No matching Surah found.</div>';
+          return;
+        }
+        list.innerHTML = items.map(buildSurahRowHtml).join('');
+      }
+
+      async function fetchSurahFromApi(surahNum) {
+        var n = Number(surahNum);
+        // Never overwrite pre-loaded starter Surahs
+        if (DEFAULT_QURAN[n]) return DEFAULT_QURAN[n];
+
+        var meta = getMeta(n);
+        var url = API_BASE + '/surah/' + n + '/editions/en.transliteration,ur.jalandhry';
+        var res = await fetch(url);
+        if (!res.ok) throw new Error('Network error');
+        var json = await res.json();
+        if (!json || !Array.isArray(json.data) || json.data.length < 2) {
+          throw new Error('Invalid response');
+        }
+        var transAyahs = json.data[0].ayahs || [];
+        var urAyahs = json.data[1].ayahs || [];
+        var ayahs = transAyahs.map(function (a, idx) {
+          return {
+            number: a.numberInSurah || (idx + 1),
+            text: convertLatinToTelugu(a.text || ''),
+            translation: convertUrduToTelugu((urAyahs[idx] && urAyahs[idx].text) || '')
+          };
+        });
+        var entry = { surahNumber: n, name: meta[1], ayahs: ayahs };
+        quranCache[n] = entry;
+        saveCache();
+        return entry;
+      }
+
+      function openSurah(surahNum, ayahNum) {
+        state.lastSurah = Number(surahNum) || 1;
+        state.lastAyah = Number(ayahNum) || 1;
+        saveState();
+        switchView('reader');
+      }
+
+      function isBookmarked(sNum, aNum) {
+        return state.bookmarks.some(function (b) {
+          return Number(b.surahNumber) === Number(sNum) && Number(b.ayahNumber) === Number(aNum);
+        });
+      }
+
+      function toggleBookmark(sNum, aNum) {
+        var s = Number(sNum);
+        var a = Number(aNum);
+        var idx = state.bookmarks.findIndex(function (b) {
+          return Number(b.surahNumber) === s && Number(b.ayahNumber) === a;
+        });
+        if (idx >= 0) {
+          state.bookmarks.splice(idx, 1);
+          showToast('Bookmark removed');
+        } else {
+          var surah = quranCache[s];
+          var ayah = surah && surah.ayahs.find(function (x) { return Number(x.number) === a; });
+          state.bookmarks.unshift({
+            surahNumber: s,
+            surahName: (surah && surah.name) || getMeta(s)[1],
+            ayahNumber: a,
+            preview: ((ayah && ayah.text) || '').slice(0, 56)
+          });
+          showToast('Saved to Bookmarks');
+        }
+        saveState();
+        renderReader();
+      }
+
+      function isAyahCompleted(sNum, aNum) {
+        return (state.completedAyahs || []).indexOf(sNum + ':' + aNum) >= 0;
+      }
+
+      function markRead(sNum, aNum, advanceNext) {
+        var s = Number(sNum);
+        var a = Number(aNum);
+        var key = s + ':' + a;
+        if (!Array.isArray(state.completedAyahs)) state.completedAyahs = [];
+        if (state.completedAyahs.indexOf(key) < 0) {
+          state.completedAyahs.push(key);
+          state.todayCount += 1;
+        }
+        state.lastSurah = s;
+        state.lastAyah = a;
+
+        if (state.todayCount === state.dailyGoal) {
+          state.streak += 1;
+          showToast('Daily goal completed!');
+        } else if (!advanceNext) {
+          showToast('Marked ' + key + ' complete');
+        }
+
+        if (advanceNext) {
+          var surah = quranCache[s];
+          if (surah && Array.isArray(surah.ayahs)) {
+            var idx = surah.ayahs.findIndex(function (x) { return Number(x.number) === a; });
+            if (idx >= 0 && idx < surah.ayahs.length - 1) {
+              state.lastAyah = surah.ayahs[idx + 1].number;
+              showToast('Completed ' + key + ' → Next Ayah');
+            } else {
+              completeSurahAndNext(s);
+              return;
+            }
+          }
+        }
+        saveState();
+        renderReader();
+      }
+
+      function completeSurahAndNext(sNum) {
+        var s = Number(sNum);
+        if (!Array.isArray(state.completedSurahs)) state.completedSurahs = [];
+        if (state.completedSurahs.indexOf(s) < 0) {
+          state.completedSurahs.push(s);
+        }
+        var nextS = s < 114 ? s + 1 : 1;
+        state.lastSurah = nextS;
+        state.lastAyah = 1;
+        saveState();
+        showToast('Surah ' + s + ' completed! Next: ' + getMeta(nextS)[1]);
+        renderReader();
+        renderAllSurahs(document.getElementById('searchAllSurah').value);
+        renderHomeSurahs(document.getElementById('homeSearch').value);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function buildSurahNavFooter(sNum) {
+        var prev = sNum > 1 ? sNum - 1 : null;
+        var next = sNum < 114 ? sNum + 1 : null;
+        var isDone = (state.completedSurahs || []).indexOf(sNum) >= 0;
+        return (
+          '<div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">' +
+            '<button class="btn-gold" style="width:100%; margin-bottom:10px;" data-complete-surah="' + sNum + '">' +
+              (isDone ? '✓ Surah Completed • Next Surah →' : '✓ Complete Surah & Next Surah →') +
+            '</button>' +
+            '<div class="nav-row" style="margin-top:0;">' +
+              '<button class="btn-outline" ' + (!prev ? 'disabled' : 'data-open-surah="' + prev + '" data-open-ayah="1"') + '>' +
+                (prev ? '← Previous Surah' : '← First Surah') +
+              '</button>' +
+              '<button class="btn-outline" ' + (!next ? 'disabled' : 'data-open-surah="' + next + '" data-open-ayah="1"') + '>' +
+                (next ? escapeHtml(getMeta(next)[1]) + ' →' : 'Last Surah') +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      async function renderReader() {
+        var container = document.getElementById('readerContent');
+        var sNum = Number(state.lastSurah) || 1;
+        var meta = getMeta(sNum);
+        document.getElementById('modeScroll').classList.toggle('active', state.mode === 'scroll');
+        document.getElementById('modeFocus').classList.toggle('active', state.mode === 'focus');
+
+        var surah = quranCache[sNum];
+        var ytUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('Surah ' + meta[1] + ' full recitation');
+
+        if (!surah || !Array.isArray(surah.ayahs) || !surah.ayahs.length) {
+          container.innerHTML =
+            '<div class="surah-banner">' +
+              '<h2>' + sNum + '. ' + escapeHtml(meta[1]) + '</h2>' +
+              '<div class="surah-banner-meta">' + meta[2] + ' Ayahs</div>' +
+              '<div style="margin-top:12px;"><a class="listen-btn" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer">▶ Listen Recitation</a></div>' +
+            '</div>' +
+            '<div class="empty">Loading ' + escapeHtml(meta[1]) + '...</div>' +
+            buildSurahNavFooter(sNum);
+          try {
+            surah = await fetchSurahFromApi(sNum);
+          } catch (err) {
+            container.innerHTML =
+              '<div class="surah-banner">' +
+                '<h2>' + sNum + '. ' + escapeHtml(meta[1]) + '</h2>' +
+                '<div style="margin-top:12px;"><a class="listen-btn" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer">▶ Listen Recitation</a></div>' +
+              '</div>' +
+              '<div class="empty">' +
+                'Offline or unable to fetch right now.<br/>Tap Retry when online, or use <strong>Sync All 114 Surahs Offline</strong> in Settings.<br/><br/>' +
+                '<button class="btn-gold" data-retry-surah="' + sNum + '">Retry</button>' +
+              '</div>' +
+              buildSurahNavFooter(sNum);
+            return;
+          }
+        }
+
+        var html =
+          '<div class="surah-banner">' +
+            '<h2>' + sNum + '. ' + escapeHtml(surah.name) + '</h2>' +
+            '<div class="surah-banner-meta">' + surah.ayahs.length + ' Ayahs</div>' +
+            (sNum !== 9 ? '<div class="bismillah">బిస్మిల్లాహిర్ రహ్మానిర్ రహీమ్</div>' : '<div style="height:10px;"></div>') +
+            '<a class="listen-btn" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer">▶ Listen Recitation</a>' +
+          '</div>';
+
+        var currentAyah = surah.ayahs.find(function (x) { return Number(x.number) === Number(state.lastAyah); }) || surah.ayahs[0];
+        var list = state.mode === 'focus' ? [currentAyah] : surah.ayahs;
+
+        html += list.map(function (a) {
+          var bm = isBookmarked(sNum, a.number);
+          var done = isAyahCompleted(sNum, a.number);
+          var isLast = Number(state.lastSurah) === sNum && Number(state.lastAyah) === Number(a.number);
+          return (
+            '<div class="ayah-card ' + (isLast ? 'last-read' : '') + (done ? ' completed-card' : '') + '">' +
+              '<div class="ayah-head">' +
+                '<span class="ayah-badge">' + sNum + ':' + a.number + (done ? ' ✓' : '') + '</span>' +
+                '<div class="ayah-actions">' +
+                  '<button class="mini-btn ' + (done ? 'active' : '') + '" data-mark-s="' + sNum + '" data-mark-a="' + a.number + '">' + (done ? '✓ Done' : '✓ Mark') + '</button>' +
+                  '<button class="mini-btn ' + (bm ? 'active' : '') + '" data-bm-s="' + sNum + '" data-bm-a="' + a.number + '">' + (bm ? '★ Saved' : '☆ Save') + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ayah-recite">' + escapeHtml(a.text) + '</div>' +
+              '<div class="ayah-meaning">' + escapeHtml(a.translation || '') + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        if (state.mode === 'focus') {
+          var idx = surah.ayahs.findIndex(function (x) { return Number(x.number) === Number(currentAyah.number); });
+          var prevA = idx > 0 ? surah.ayahs[idx - 1].number : null;
+          html +=
+            '<div class="nav-row">' +
+              '<button class="btn-outline" ' + (!prevA ? 'disabled' : 'data-open-surah="' + sNum + '" data-open-ayah="' + prevA + '"') + '>← Previous</button>' +
+              '<button class="btn-gold" style="flex:1.6;" data-mark-next-s="' + sNum + '" data-mark-next-a="' + currentAyah.number + '">✓ Mark Completed & Next →</button>' +
+            '</div>';
+        }
+
+        html += buildSurahNavFooter(sNum);
+        container.innerHTML = html;
+      }
+
+      // Hadees Helpers
+      function isHadeesBookmarked(id) {
+        return (state.hadeesBookmarks || []).some(function (b) { return b.id === id; });
+      }
+
+      function isHadeesCompleted(id) {
+        return (state.completedHadees || []).indexOf(id) >= 0;
+      }
+
+      function toggleHadeesComplete(id) {
+        if (!Array.isArray(state.completedHadees)) state.completedHadees = [];
+        var idx = state.completedHadees.indexOf(id);
+        if (idx >= 0) {
+          state.completedHadees.splice(idx, 1);
+          showToast('Unmarked');
+        } else {
+          state.completedHadees.push(id);
+          state.todayCount += 1;
+          showToast('Marked as read');
+        }
+        saveState();
+        renderHadees(document.getElementById('searchHadees').value);
+      }
+
+      function toggleHadeesBookmark(id) {
+        if (!Array.isArray(state.hadeesBookmarks)) state.hadeesBookmarks = [];
+        var idx = state.hadeesBookmarks.findIndex(function (b) { return b.id === id; });
+        if (idx >= 0) {
+          state.hadeesBookmarks.splice(idx, 1);
+          showToast('Bookmark removed');
+        } else {
+          var item = hadeesList.find(function (h) { return h.id === id; });
+          if (item) {
+            state.hadeesBookmarks.unshift({
+              id: item.id,
+              collection: item.collection,
+              number: item.number,
+              preview: (item.translation || item.text || '').slice(0, 56)
+            });
+            showToast('Saved to Bookmarks');
+          }
+        }
+        saveState();
+        renderHadees(document.getElementById('searchHadees').value);
+      }
+
+      function renderHadees(filterText) {
+        var list = document.getElementById('hadeesList');
+        var pill = document.getElementById('hadeesCountPill');
+        if (pill) pill.textContent = hadeesList.length + ' Loaded';
+
+        var q = String(filterText || '').trim().toLowerCase();
+        var items = hadeesList.filter(function (h) {
+          if (currentHadeesFilter === 'Bukhari' && h.shortName !== 'Bukhari') return false;
+          if (currentHadeesFilter === 'Muslim' && h.shortName !== 'Muslim') return false;
+          if (currentHadeesFilter === 'completed' && !isHadeesCompleted(h.id)) return false;
+          if (currentHadeesFilter === 'bookmarked' && !isHadeesBookmarked(h.id)) return false;
+          if (!q) return true;
+          return (
+            String(h.collection || '').toLowerCase().includes(q) ||
+            String(h.category || '').toLowerCase().includes(q) ||
+            String(h.number || '').includes(q) ||
+            String(h.text || '').toLowerCase().includes(q) ||
+            String(h.translation || '').toLowerCase().includes(q)
+          );
+        });
+
+        if (!items.length) {
+          list.innerHTML = '<div class="empty">No matching Sahih Hadees found.</div>';
+          return;
+        }
+
+        list.innerHTML = items.map(function (h) {
+          var bm = isHadeesBookmarked(h.id);
+          var done = isHadeesCompleted(h.id);
+          return (
+            '<div class="ayah-card ' + (done ? 'completed-card' : '') + '">' +
+              '<div class="ayah-head">' +
+                '<span class="ayah-badge">' + escapeHtml(h.collection) + ' #' + escapeHtml(h.number) + (h.category ? ' • ' + escapeHtml(h.category) : '') + '</span>' +
+                '<div class="ayah-actions">' +
+                  '<button class="mini-btn ' + (done ? 'active' : '') + '" data-hdone="' + escapeHtml(h.id) + '">' + (done ? '✓ Read' : '✓ Mark') + '</button>' +
+                  '<button class="mini-btn ' + (bm ? 'active' : '') + '" data-hbm="' + escapeHtml(h.id) + '">' + (bm ? '★ Saved' : '☆ Save') + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ayah-recite" style="font-size: calc(var(--recite-size) - 4px);">' + escapeHtml(h.text) + '</div>' +
+              '<div class="ayah-meaning">' + escapeHtml(h.translation || '') + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      async function syncMoreHadees() {
+        var btn = document.getElementById('btnSyncHadees');
+        var statusEl = document.getElementById('hadeesSyncStatus');
+        if (btn) btn.disabled = true;
+        if (statusEl) statusEl.textContent = 'Syncing Sahih Hadees...';
+        try {
+          var sources = [
+            { url: 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukhari.min.json', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', type: 'urdu' },
+            { url: 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.min.json', collection: 'Sahih al-Bukhari', shortName: 'Bukhari', type: 'latin' }
+          ];
+          var added = 0;
+          var fetchedOk = false;
+          for (var u = 0; u < sources.length; u++) {
+            try {
+              var res = await fetch(sources[u].url);
+              if (!res.ok) continue;
+              var data = await res.json();
+              var arr = Array.isArray(data.hadiths) ? data.hadiths : [];
+              if (!arr.length) continue;
+              var existing = new Set(hadeesList.map(function (x) { return x.id; }));
+              arr.slice(0, 50).forEach(function (item) {
+                var num = item.hadithnumber || item.arabicnumber || 0;
+                var id = sources[u].shortName.toLowerCase() + '-' + num;
+                if (!num || existing.has(id) || !item.text) return;
+                var converted = sources[u].type === 'urdu' ? convertUrduToTelugu(item.text) : convertLatinToTelugu(item.text);
+                hadeesList.push({
+                  id: id,
+                  collection: sources[u].collection,
+                  shortName: sources[u].shortName,
+                  number: num,
+                  category: 'Sahih',
+                  text: converted.slice(0, 280),
+                  translation: converted.slice(0, 280)
+                });
+                existing.add(id);
+                added += 1;
+              });
+              fetchedOk = true;
+              break;
+            } catch (e) {}
+          }
+          if (fetchedOk && added > 0) {
+            saveHadeesCache();
+            renderHadees(document.getElementById('searchHadees').value);
+            if (statusEl) statusEl.textContent = 'Synced ' + added + ' more Sahih Hadees';
+            showToast('Added ' + added + ' Sahih Hadees');
+          } else if (fetchedOk) {
+            if (statusEl) statusEl.textContent = 'Up to date (' + hadeesList.length + ' loaded)';
+            showToast('Already up to date');
+          } else {
+            if (statusEl) statusEl.textContent = 'Offline — showing saved Sahih Hadees';
+            showToast('Offline mode active');
+          }
+        } catch (err) {
+          if (statusEl) statusEl.textContent = 'Offline — showing saved Sahih Hadees';
+          showToast('Offline mode active');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      // Unified Bookmarks View
+      function renderBookmarks() {
+        var list = document.getElementById('bookmarksList');
+        var ayahCount = state.bookmarks.length;
+        var hadeesCount = (state.hadeesBookmarks || []).length;
+        if (!ayahCount && !hadeesCount) {
+          list.innerHTML = '<div class="empty">No bookmarks yet. Tap "☆ Save" on any Ayah or Hadees to keep it here.</div>';
+          return;
+        }
+        var html = '';
+        if (ayahCount) {
+          html += state.bookmarks.map(function (b) {
+            return (
+              '<div class="surah-item" data-open-surah="' + b.surahNumber + '" data-open-ayah="' + b.ayahNumber + '">' +
+                '<div style="min-width:0;">' +
+                  '<div class="surah-name">' + escapeHtml(b.surahName) + ' (' + b.surahNumber + ':' + b.ayahNumber + ')<span class="type-tag">Ayah</span></div>' +
+                  '<div class="surah-meta">' + escapeHtml(b.preview) + (b.preview && b.preview.length >= 56 ? '...' : '') + '</div>' +
+                '</div>' +
+                '<button class="mini-btn" data-del-bm-s="' + b.surahNumber + '" data-del-bm-a="' + b.ayahNumber + '">✕</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+        if (hadeesCount) {
+          html += state.hadeesBookmarks.map(function (h) {
+            return (
+              '<div class="surah-item" data-jump-hadees="' + escapeHtml(h.id) + '">' +
+                '<div style="min-width:0;">' +
+                  '<div class="surah-name">' + escapeHtml(h.collection) + ' #' + escapeHtml(h.number) + '<span class="type-tag">Hadees</span></div>' +
+                  '<div class="surah-meta">' + escapeHtml(h.preview) + (h.preview && h.preview.length >= 56 ? '...' : '') + '</div>' +
+                '</div>' +
+                '<button class="mini-btn" data-del-hbm="' + escapeHtml(h.id) + '">✕</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+        list.innerHTML = html;
+      }
+
+      // Sync All 114 Surahs sequentially (never overwriting starter Surahs or cached Surahs)
+      async function syncAllSurahs() {
+        if (isSyncingAll) return;
+        isSyncingAll = true;
+        cancelSyncRequested = false;
+
+        var btnStart = document.getElementById('btnSyncAll');
+        var btnCancel = document.getElementById('btnCancelSync');
+        var statusEl = document.getElementById('syncStatusText');
+        var fillEl = document.getElementById('syncProgressFill');
+
+        btnStart.disabled = true;
+        btnCancel.style.display = 'inline-flex';
+        btnCancel.textContent = 'Pause Sync';
+
+        var syncedThisRun = 0;
+        var failedCount = 0;
+
+        try {
+          for (var i = 1; i <= 114; i++) {
+            if (cancelSyncRequested) {
+              statusEl.textContent = 'Paused at ' + countCachedSurahs() + ' / 114 Surahs.';
+              showToast('Sync paused');
+              break;
+            }
+            var cachedNow = countCachedSurahs();
+            fillEl.style.width = Math.round((cachedNow / 114) * 100) + '%';
+
+            if (DEFAULT_QURAN[i] || (quranCache[i] && Array.isArray(quranCache[i].ayahs) && quranCache[i].ayahs.length)) {
+              continue;
+            }
+
+            statusEl.textContent = 'Syncing ' + cachedNow + ' / 114 Surahs...';
+            try {
+              await fetchSurahFromApi(i);
+              syncedThisRun += 1;
+            } catch (err) {
+              failedCount += 1;
+              if (failedCount >= 3) {
+                statusEl.textContent = 'Network interrupted. Saved ' + countCachedSurahs() + ' / 114 Surahs.';
+                showToast('Sync stopped — check internet');
+                break;
+              }
+            }
+            fillEl.style.width = Math.round((countCachedSurahs() / 114) * 100) + '%';
+            await new Promise(function (r) { setTimeout(r, 120); });
+          }
+
+          if (!cancelSyncRequested && failedCount < 3) {
+            var total = countCachedSurahs();
+            fillEl.style.width = Math.round((total / 114) * 100) + '%';
+            statusEl.textContent = 'All ' + total + ' / 114 Surahs saved offline!';
+            showToast(syncedThisRun > 0 ? 'Synced ' + syncedThisRun + ' Surahs!' : 'All 114 Surahs already saved');
+          }
+        } catch (err) {
+          statusEl.textContent = 'Sync paused';
+        } finally {
+          isSyncingAll = false;
+          cancelSyncRequested = false;
+          btnStart.disabled = false;
+          btnCancel.style.display = 'none';
+          updateStatsUI();
+          renderHomeSurahs(document.getElementById('homeSearch').value);
+          renderAllSurahs(document.getElementById('searchAllSurah').value);
+        }
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () { switchView(btn.dataset.view); });
+        });
+
+        document.getElementById('btnQuickResume').addEventListener('click', function () { switchView('reader'); });
+        document.getElementById('btnResumeHero').addEventListener('click', function () { switchView('reader'); });
+        document.getElementById('btnOpenSettings').addEventListener('click', function () { switchView('settings'); });
+        document.getElementById('btnBackSurahs').addEventListener('click', function () { switchView('surahs'); });
+
+        document.getElementById('modeScroll').addEventListener('click', function () { state.mode = 'scroll'; saveState(); renderReader(); });
+        document.getElementById('modeFocus').addEventListener('click', function () { state.mode = 'focus'; saveState(); renderReader(); });
+
+        document.getElementById('homeSearch').addEventListener('input', function (e) { renderHomeSurahs(e.target.value); });
+        document.getElementById('searchAllSurah').addEventListener('input', function (e) { renderAllSurahs(e.target.value); });
+        document.getElementById('searchHadees').addEventListener('input', function (e) { renderHadees(e.target.value); });
+        document.getElementById('btnSyncHadees').addEventListener('click', function () { syncMoreHadees(); });
+
+        document.querySelectorAll('#hadeesChips .chip-btn').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            document.querySelectorAll('#hadeesChips .chip-btn').forEach(function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            currentHadeesFilter = chip.dataset.filter || 'all';
+            renderHadees(document.getElementById('searchHadees').value);
+          });
+        });
+
+        document.getElementById('reciteSizeSlider').addEventListener('input', function (e) {
+          state.reciteSize = Number(e.target.value) || 24;
+          applyFontSizes();
+          saveState();
+        });
+        document.getElementById('transSizeSlider').addEventListener('input', function (e) {
+          state.transSize = Number(e.target.value) || 16;
+          applyFontSizes();
+          saveState();
+        });
+        document.getElementById('dailyGoalInput').addEventListener('change', function (e) {
+          state.dailyGoal = Math.max(1, Number(e.target.value) || 10);
+          saveState();
+        });
+        document.getElementById('btnEnableReminder').addEventListener('click', function () {
+          state.reminderTime = document.getElementById('reminderTime').value || '20:00';
+          saveState();
+          try {
+            if ('Notification' in window) {
+              Notification.requestPermission().then(function (p) {
+                showToast(p === 'granted' ? 'Reminder set for ' + state.reminderTime : 'Reminder saved for ' + state.reminderTime);
+              }).catch(function () {
+                showToast('Reminder saved for ' + state.reminderTime);
+              });
+            } else {
+              showToast('Reminder saved for ' + state.reminderTime);
+            }
+          } catch (e) {
+            showToast('Reminder saved for ' + state.reminderTime);
+          }
+        });
+
+        document.getElementById('btnSyncAll').addEventListener('click', function () { syncAllSurahs(); });
+        document.getElementById('btnCancelSync').addEventListener('click', function () {
+          cancelSyncRequested = true;
+          this.textContent = 'Pausing...';
+        });
+
+        // JSON Import / Export
+        document.getElementById('btnTriggerImport').addEventListener('click', function () {
+          document.getElementById('jsonFileInput').click();
+        });
+        document.getElementById('jsonFileInput').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var parsed = JSON.parse(reader.result);
+              var imported = 0;
+              if (Array.isArray(parsed)) {
+                parsed.forEach(function (s) {
+                  if (s && s.surahNumber && Array.isArray(s.ayahs)) {
+                    quranCache[Number(s.surahNumber)] = s;
+                    imported += 1;
+                  }
+                });
+              } else if (parsed && typeof parsed === 'object') {
+                Object.keys(parsed).forEach(function (k) {
+                  var s = parsed[k];
+                  if (s && Array.isArray(s.ayahs)) {
+                    quranCache[Number(s.surahNumber || k)] = s;
+                    imported += 1;
+                  }
+                });
+              }
+              if (!imported) throw new Error('Invalid JSON');
+              saveCache();
+              renderHomeSurahs(document.getElementById('homeSearch').value);
+              renderAllSurahs(document.getElementById('searchAllSurah').value);
+              showToast('Imported ' + imported + ' Surahs!');
+            } catch (err) {
+              showToast('Invalid JSON file format');
+            }
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('btnExportData').addEventListener('click', function () {
+          try {
+            var arr = Object.keys(quranCache)
+              .map(function (k) { return quranCache[k]; })
+              .sort(function (a, b) { return Number(a.surahNumber) - Number(b.surahNumber); });
+            var blob = new Blob([JSON.stringify(arr, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'al-quran-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup exported');
+          } catch (e) {
+            showToast('Export failed');
+          }
+        });
+
+        // Delegated Click Handler
+        document.body.addEventListener('click', function (ev) {
+          try {
+            var delBm = ev.target.closest('[data-del-bm-s]');
+            if (delBm) {
+              ev.stopPropagation();
+              var s = Number(delBm.dataset.delBmS);
+              var a = Number(delBm.dataset.delBmA);
+              state.bookmarks = state.bookmarks.filter(function (b) {
+                return !(Number(b.surahNumber) === s && Number(b.ayahNumber) === a);
+              });
+              saveState();
+              renderBookmarks();
+              showToast('Bookmark removed');
+              return;
+            }
+
+            var delHbm = ev.target.closest('[data-del-hbm]');
+            if (delHbm) {
+              ev.stopPropagation();
+              var hid = delHbm.dataset.delHbm;
+              state.hadeesBookmarks = (state.hadeesBookmarks || []).filter(function (b) { return b.id !== hid; });
+              saveState();
+              renderBookmarks();
+              showToast('Bookmark removed');
+              return;
+            }
+
+            var markBtn = ev.target.closest('[data-mark-s]');
+            if (markBtn) {
+              markRead(markBtn.dataset.markS, markBtn.dataset.markA, false);
+              return;
+            }
+
+            var markNextBtn = ev.target.closest('[data-mark-next-s]');
+            if (markNextBtn) {
+              markRead(markNextBtn.dataset.markNextS, markNextBtn.dataset.markNextA, true);
+              return;
+            }
+
+            var compSurahBtn = ev.target.closest('[data-complete-surah]');
+            if (compSurahBtn) {
+              completeSurahAndNext(compSurahBtn.dataset.completeSurah);
+              return;
+            }
+
+            var hdoneBtn = ev.target.closest('[data-hdone]');
+            if (hdoneBtn) {
+              toggleHadeesComplete(hdoneBtn.dataset.hdone);
+              return;
+            }
+
+            var bmBtn = ev.target.closest('[data-bm-s]');
+            if (bmBtn) {
+              toggleBookmark(bmBtn.dataset.bmS, bmBtn.dataset.bmA);
+              return;
+            }
+
+            var hbmBtn = ev.target.closest('[data-hbm]');
+            if (hbmBtn) {
+              toggleHadeesBookmark(hbmBtn.dataset.hbm);
+              return;
+            }
+
+            var retryBtn = ev.target.closest('[data-retry-surah]');
+            if (retryBtn) {
+              renderReader();
+              return;
+            }
+
+            var jumpH = ev.target.closest('[data-jump-hadees]');
+            if (jumpH) {
+              switchView('hadees');
+              return;
+            }
+
+            var openBtn = ev.target.closest('[data-open-surah]');
+            if (openBtn && !openBtn.disabled) {
+              openSurah(openBtn.dataset.openSurah, openBtn.dataset.openAyah || 1);
+            }
+          } catch (e) {}
+        });
+      }
+
+      // Ambient Golden Dust Particles
+      function initParticles() {
+        try {
+          var canvas = document.getElementById('particles');
+          if (!canvas) return;
+          var ctx = canvas.getContext('2d');
+          var dots = [];
+
+          function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            dots = Array.from({ length: 34 }, function () {
+              return {
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.8 + 0.5,
+                vy: Math.random() * 0.25 + 0.08,
+                a: Math.random() * 0.48 + 0.18
+              };
+            });
+          }
+
+          function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < dots.length; i++) {
+              var d = dots[i];
+              d.y -= d.vy;
+              if (d.y < -4) {
+                d.y = canvas.height + 4;
+                d.x = Math.random() * canvas.width;
+              }
+              ctx.beginPath();
+              ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(212, 175, 55, ' + d.a + ')';
+              ctx.fill();
+            }
+            requestAnimationFrame(draw);
+          }
+
+          window.addEventListener('resize', resize);
+          resize();
+          draw();
+        } catch (e) {}
+      }
+
+      // Safe App Initialization
+      try {
+        applyFontSizes();
+        updateStatsUI();
+        bindEvents();
+        renderHomeSurahs('');
+        renderAllSurahs('');
+        renderHadees('');
+        initParticles();
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
