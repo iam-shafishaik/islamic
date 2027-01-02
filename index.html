@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#051814" id="meta-theme">
-  <meta name="description" content="Free, calm daily Islamic web apps — Al Qur'an, Surah Al-Mulk Daily Sanctuary, and Noor Dhikr.">
+  <meta name="description" content="Free, calm daily Islamic web apps — Al Qur'an, Surah Al-Mulk Daily Sanctuary, Noor Dhikr, and Daily Companion.">
   <title>Islamic Sanctuary — Daily Companion</title>
-  <link rel="icon" type="image/png" href="./islamicfavicon.png?v=1">
-  <link rel="apple-touch-icon" href="./islamicfavicon.png?v=1">
+  <link rel="icon" type="image/png" href="./islamicfavicon.png?v=2">
+  <link rel="apple-touch-icon" href="./islamicfavicon.png?v=2">
   <style>
     :root {
       --bg: #051814;
@@ -258,6 +258,7 @@
     a.card:nth-child(1) { animation-delay: 0.08s; }
     a.card:nth-child(2) { animation-delay: 0.16s; }
     a.card:nth-child(3) { animation-delay: 0.24s; }
+    a.card:nth-child(4) { animation-delay: 0.32s; }
     a.card.suggested {
       border-color: var(--line-strong);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2), inset 0 0 0 1px var(--gold-soft);
@@ -427,7 +428,7 @@
   <div class="wrap">
     <nav class="topbar" aria-label="Page controls">
       <div class="brand">
-        <img class="brand-logo" src="./islamicfavicon.png" alt="Shafi Shaik Islamic Logo">
+        <img class="brand-logo" src="./islamicfavicon.png?v=2" alt="Shafi Shaik Islamic Logo">
         <span class="brand-text">Islamic Sanctuary</span>
       </div>
       <div class="actions">
@@ -449,10 +450,10 @@
     </nav>
 
     <header class="hero">
-      <img class="hero-logo" src="./islamicfavicon.png" alt="Islamic Tech Repository — Shafi Shaik">
+      <img class="hero-logo" src="./islamicfavicon.png?v=2" alt="Islamic — Shafi Shaik">
       <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <h1>Islamic Sanctuary</h1>
-      <p class="lead">A calm, ad-free home for daily Qur'an recitation, nightly Surah Al-Mulk, and authentic Dua & Zikar.</p>
+      <p class="lead">A calm, ad-free home for daily Qur'an recitation, nightly Surah Al-Mulk, authentic Dua & Zikar, and your daily companion.</p>
       <div class="salam" id="salam" aria-live="polite">
         <strong>Assalamu Alaikum</strong>
         <span id="salamNote">Peaceful tools for daily remembrance.</span>
@@ -521,6 +522,24 @@
           <h2>Noor Dhikr</h2>
           <p>Animated tap counter with Hadith references, category filters, custom Duas, and daily stats.</p>
           <span class="card-cta">Open Noor Dhikr <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card" href="./daily-companion/" data-app="daily-companion">
+          <div class="card-top">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3v3m0 12v3M3 12h3m12 0h3"/>
+                <circle cx="12" cy="12" r="5"/>
+              </svg>
+            </div>
+            <div class="badges">
+              <span class="badge">Daily Guide</span>
+              <span class="pick-tag" hidden></span>
+            </div>
+          </div>
+          <h2>Daily Companion</h2>
+          <p>Your daily Islamic companion for calm reminders, routines, and reflection.</p>
+          <span class="card-cta">Open Companion <span class="arrow" aria-hidden="true">→</span></span>
         </a>
 
         <!-- Future apps: upload a folder (with index.html inside) and copy a card above,
@@ -613,7 +632,8 @@
       const validApps = {
         'al_quran': { href: './al_quran/', name: "Al Qur'an" },
         'surah-al-mulk': { href: './surah-al-mulk/', name: 'Surah Al-Mulk' },
-        'noor_dhikr': { href: './noor_dhikr/', name: 'Noor Dhikr' }
+        'noor_dhikr': { href: './noor_dhikr/', name: 'Noor Dhikr' },
+        'daily-companion': { href: './daily-companion/', name: 'Daily Companion' }
       };
       const lastKey = store.get('islamic-hub-last');
       if (lastKey && validApps[lastKey]) {
@@ -643,7 +663,7 @@
           try {
             await navigator.share({
               title: 'Islamic Sanctuary',
-              text: "Free daily Islamic web apps — Al Qur'an, Surah Al-Mulk, and Noor Dhikr.",
+              text: "Free daily Islamic web apps — Al Qur'an, Surah Al-Mulk, Noor Dhikr, and Daily Companion.",
               url
             });
             return;
