@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#051814" id="meta-theme">
   <meta name="description" content="Free, calm daily Islamic web apps — Al Qur'an, Surah Al-Mulk Daily Sanctuary, and Noor Dhikr.">
   <title>Islamic Sanctuary — Daily Companion</title>
+  <link rel="icon" type="image/png" href="./islamicfavicon.png?v=1">
+  <link rel="apple-touch-icon" href="./islamicfavicon.png?v=1">
   <style>
     :root {
       --bg: #051814;
@@ -119,18 +121,20 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 0.85rem;
       letter-spacing: 0.04em;
       color: var(--dim);
       font-weight: 500;
     }
-    .brand-dot {
-      width: 8px;
-      height: 8px;
+    .brand-logo {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
+      object-fit: cover;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 10px rgba(231, 200, 120, 0.35);
+      display: block;
     }
     .actions {
       display: flex;
@@ -163,11 +167,15 @@
       padding: 12px 0 30px;
       animation: rise 0.65s ease both;
     }
-    .emblem {
-      width: 46px;
-      height: 46px;
-      margin: 0 auto 12px;
-      color: var(--gold);
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 14px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 22px rgba(231, 200, 120, 0.32);
       animation: glow 4.5s ease-in-out infinite;
     }
     @keyframes glow {
@@ -391,13 +399,14 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .watermark, .emblem, header.hero, a.card { animation: none; }
+      .watermark, .hero-logo, header.hero, a.card { animation: none; }
       a.card, .card-cta .arrow, .pill-btn { transition: none; }
     }
     @media (max-width: 480px) {
       .wrap { padding: 14px 14px 48px; }
       .topbar { margin-bottom: 18px; }
       .brand-text { display: none; }
+      .hero-logo { width: 82px; height: 82px; }
       a.card { padding: 20px 18px 18px; border-radius: 18px; }
     }
   </style>
@@ -418,7 +427,7 @@
   <div class="wrap">
     <nav class="topbar" aria-label="Page controls">
       <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <img class="brand-logo" src="./islamicfavicon.png" alt="Shafi Shaik Islamic Logo">
         <span class="brand-text">Islamic Sanctuary</span>
       </div>
       <div class="actions">
@@ -440,10 +449,7 @@
     </nav>
 
     <header class="hero">
-      <svg class="emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path d="M29.5 8.5A15 15 0 1 0 39.5 29a12 12 0 1 1-10-20.5z" fill="currentColor" opacity="0.92"/>
-        <path d="M35 12l1.2 3.1 3.3.2-2.6 2 .9 3.2-2.8-1.8-2.8 1.8.9-3.2-2.6-2 3.3-.2z" fill="currentColor"/>
-      </svg>
+      <img class="hero-logo" src="./islamicfavicon.png" alt="Islamic Tech Repository — Shafi Shaik">
       <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <h1>Islamic Sanctuary</h1>
       <p class="lead">A calm, ad-free home for daily Qur'an recitation, nightly Surah Al-Mulk, and authentic Dua & Zikar.</p>
