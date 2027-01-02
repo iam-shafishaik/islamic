@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Daily Companion — Duas, Dhikr & Qur'anic Verses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              950: '#041f18',
+              900: '#072e24',
+              850: '#0a3a2d',
+              800: '#0f4c3a',
+              700: '#16654e',
+              600: '#1f8366',
+            },
+            gold: {
+              100: '#fcf4d9',
+              200: '#f5e1a4',
+              300: '#e9c76b',
+              400: '#d4af37',
+              500: '#b89427',
+              600: '#917218',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            telugu: ['Noto Sans Telugu', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --dua-font-scale: 1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 0%, #0d4636 0%, #06281f 45%, #031913 100%);
+      color: #f6f2e9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle geometric overlay */
+    .islamic-pattern {
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Floating canvas background */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(10, 58, 45, 0.72), rgba(4, 31, 24, 0.86));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(245, 225, 164, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), 0 0 20px rgba(212, 175, 55, 0.08);
+    }
+
+    .glass-card.completed-card {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(145deg, rgba(12, 68, 52, 0.78), rgba(4, 31, 24, 0.9));
+    }
+
+    .glass-card.paused-card {
+      border-color: rgba(233, 199, 107, 0.85);
+      box-shadow: 0 0 0 1px rgba(233, 199, 107, 0.45), 0 16px 40px rgba(212, 175, 55, 0.14);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fcf4d9 0%, #e9c76b 45%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e9c76b 0%, #d4af37 55%, #b89427 100%);
+      color: #041f18;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 8px 26px rgba(212, 175, 55, 0.4);
+    }
+
+    .gold-btn:active {
+      transform: scale(0.96);
+    }
+
+    .scalable-text {
+      font-size: calc(1.08rem * var(--dua-font-scale));
+      line-height: 1.75;
+    }
+
+    .scalable-meaning {
+      font-size: calc(0.94rem * var(--dua-font-scale));
+      line-height: 1.65;
+    }
+
+    .scalable-telugu {
+      font-size: calc(1rem * var(--dua-font-scale));
+      line-height: 1.85;
+    }
+
+    /* Custom animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.4s ease forwards;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      70% { transform: scale(0.97); box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    .tap-pulse {
+      animation: pulseRing 0.35s ease-out;
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.6); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .check-pop {
+      animation: checkPop 0.3s ease-out;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #041f18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.6);
+    }
+
+    /* Hide scrollbar on horizontal chip rail */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="islamic-pattern font-sans antialiased selection:bg-gold-400/30 selection:text-gold-100">
+  <!-- Floating golden particles canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Main App Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 border-b border-gold-400/20 bg-emerald-950/85 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Crescent & Star Emblem -->
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 flex items-center justify-center shadow-lg shrink-0">
+            <svg class="w-6 h-6 text-emerald-950" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a9.93 9.93 0 0 0-3.16.51 8 8 0 0 1 0 18.98A10 10 0 1 0 12 2Zm6.5 6.2.8 1.65 1.82.26-1.32 1.28.31 1.81-1.61-.85-1.61.85.31-1.81-1.32-1.28 1.82-.26.8-1.65Z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display text-lg sm:text-xl font-bold gold-gradient-text tracking-wide truncate">My Daily Companion</h1>
+            <p class="text-[11px] sm:text-xs text-gold-200/75 truncate">Assalamu Alaikum • Duas, Dhikr &amp; Qur'anic Verses</p>
+          </div>
+        </div>
+
+        <!-- Font size & view controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center rounded-xl bg-emerald-900/90 border border-gold-400/25 p-0.5" title="Adjust reading font size">
+            <button id="font-dec-btn" class="px-2.5 py-1.5 text-xs font-semibold text-gold-200 hover:bg-gold-400/20 rounded-lg transition" aria-label="Decrease font size">A-</button>
+            <button id="font-inc-btn" class="px-2.5 py-1.5 text-xs font-semibold text-gold-200 hover:bg-gold-400/20 rounded-lg transition" aria-label="Increase font size">A+</button>
+          </div>
+          <button id="nav-tasbeeh-btn" class="px-3 py-2 rounded-xl border border-gold-400/35 bg-emerald-900/80 hover:bg-gold-400/15 text-gold-200 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3" />
+            </svg>
+            <span class="hidden sm:inline">Tasbeeh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Content Area -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+      <!-- Dashboard Hero Card -->
+      <section id="dashboard-section" class="glass-card rounded-3xl p-5 sm:p-7 animate-fade-up">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-300/90 font-semibold">Bismillahir-Rahmanir-Raheem</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-gold-100 leading-tight">Assalamu Alaikum, Welcome Back</h2>
+            <p class="text-sm text-emerald-100/80 leading-relaxed">
+              Your complete daily spiritual companion grounded in the Qur'an and authentic Hadith — in clear English transliteration with included Telugu lines. Read at your own pace, pause anytime, and count every dhikr.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="resume-reading-btn" class="gold-btn px-5 py-3 rounded-2xl text-sm font-semibold flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Resume Reading</span>
+            </button>
+            <button id="reset-progress-btn" class="px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium border border-gold-400/30 bg-emerald-950/60 hover:bg-emerald-800/70 text-gold-200 transition">
+              Reset Today's Progress
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats & Progress Bar -->
+        <div class="mt-6 pt-5 border-t border-gold-400/15 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="rounded-2xl bg-emerald-950/60 border border-gold-400/15 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-gold-300/80">Completed Today</p>
+            <p class="mt-1 text-xl sm:text-2xl font-bold text-gold-100"><span id="stat-completed">0</span> <span class="text-sm font-normal text-gold-300/70">/ <span id="stat-total">0</span></span></p>
+          </div>
+          <div class="rounded-2xl bg-emerald-950/60 border border-gold-400/15 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-gold-300/80">Daily Streak</p>
+            <p class="mt-1 text-xl sm:text-2xl font-bold text-gold-100"><span id="stat-streak">1</span> <span class="text-sm font-normal text-gold-300/70">day(s)</span></p>
+          </div>
+          <div class="rounded-2xl bg-emerald-950/60 border border-gold-400/15 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-gold-300/80">Total Tasbeeh</p>
+            <p class="mt-1 text-xl sm:text-2xl font-bold text-gold-100" id="stat-tasbeeh">0</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-950/60 border border-gold-400/15 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-gold-300/80">Bookmarked</p>
+            <p class="mt-1 text-xl sm:text-2xl font-bold text-gold-100" id="stat-bookmarks">0</p>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between text-xs text-gold-200/85 mb-2">
+            <span>Daily Progress</span>
+            <span id="progress-percent" class="font-semibold text-gold-300">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-emerald-950/90 border border-gold-400/20 overflow-hidden">
+            <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-gold-400 to-gold-200 transition-all duration-500 ease-out" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main View Switcher: Duas Library vs Standalone Tasbeeh -->
+      <div class="flex items-center gap-2 border-b border-gold-400/20 pb-3">
+        <button id="tab-library" class="px-4 py-2 rounded-xl text-sm font-semibold transition gold-btn">
+          Duas &amp; Adhkar
+        </button>
+        <button id="tab-tasbeeh" class="px-4 py-2 rounded-xl text-sm font-medium transition border border-gold-400/25 bg-emerald-900/50 text-gold-200 hover:bg-emerald-800/70">
+          Digital Tasbeeh
+        </button>
+      </div>
+
+      <!-- LIBRARY VIEW -->
+      <div id="library-view" class="space-y-5">
+        <!-- Search & Filter Toolbar -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col md:flex-row gap-3">
+            <!-- Search bar -->
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-gold-300/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Search any dua by title, transliteration, Telugu, or meaning..."
+                class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-emerald-950/80 border border-gold-400/25 text-gold-100 placeholder-emerald-200/45 focus:outline-none focus:border-gold-400 text-sm transition"
+              />
+              <button id="clear-search-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gold-300/70 hover:text-gold-200 text-xs font-semibold">Clear</button>
+            </div>
+
+            <!-- Status Filter Tabs -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button data-filter="all" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-gold-400/20 text-gold-200 border border-gold-400/50">All</button>
+              <button data-filter="bookmarked" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition bg-emerald-950/60 text-emerald-100/80 border border-gold-400/15 hover:border-gold-400/40">Bookmarked</button>
+              <button data-filter="pending" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition bg-emerald-950/60 text-emerald-100/80 border border-gold-400/15 hover:border-gold-400/40">Pending Today</button>
+              <button data-filter="completed" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition bg-emerald-950/60 text-emerald-100/80 border border-gold-400/15 hover:border-gold-400/40">Completed</button>
+            </div>
+          </div>
+
+          <!-- Section Pills -->
+          <div id="section-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Paused Indicator Banner (shown if user has a paused dua) -->
+        <div id="paused-banner" class="hidden rounded-2xl border border-gold-400/45 bg-gold-400/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-sm text-gold-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-300 animate-pulse"></span>
+            <span>Paused at: <strong id="paused-title" class="text-gold-300"></strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="jump-paused-btn" class="px-3 py-1.5 rounded-xl bg-gold-400 text-emerald-950 text-xs font-bold hover:brightness-105 transition">Go to Dua</button>
+            <button id="open-paused-focus-btn" class="px-3 py-1.5 rounded-xl border border-gold-400/40 text-gold-200 text-xs font-medium hover:bg-gold-400/15 transition">Focus Mode</button>
+          </div>
+        </div>
+
+        <!-- Duas Container -->
+        <div id="duas-container" class="space-y-8">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden glass-card rounded-3xl p-10 text-center space-y-2">
+          <p class="font-display text-xl text-gold-200">No Duas Found</p>
+          <p class="text-sm text-emerald-100/70">Try clearing your search or switching the filter tab.</p>
+        </div>
+      </div>
+
+      <!-- STANDALONE TASBEEH VIEW -->
+      <section id="tasbeeh-view" class="hidden space-y-6 animate-fade-up">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto text-center space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-300/90 font-semibold">Digital Dhikr Counter</p>
+            <h2 id="tasbeeh-phrase-title" class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mt-1">SubhanAllah</h2>
+            <p id="tasbeeh-phrase-meaning" class="text-sm text-emerald-100/80 mt-1">Glory be to Allah</p>
+          </div>
+
+          <!-- Presets -->
+          <div class="flex flex-wrap justify-center gap-2">
+            <button class="tasbeeh-preset px-3.5 py-2 rounded-xl text-xs font-semibold border border-gold-400/45 bg-gold-400/20 text-gold-100 transition" data-phrase="SubhanAllah" data-meaning="Glory be to Allah" data-target="33">SubhanAllah (33)</button>
+            <button class="tasbeeh-preset px-3.5 py-2 rounded-xl text-xs font-medium border border-gold-400/20 bg-emerald-950/70 text-gold-200 hover:border-gold-400/50 transition" data-phrase="Alhamdulillah" data-meaning="All praise is due to Allah" data-target="33">Alhamdulillah (33)</button>
+            <button class="tasbeeh-preset px-3.5 py-2 rounded-xl text-xs font-medium border border-gold-400/20 bg-emerald-950/70 text-gold-200 hover:border-gold-400/50 transition" data-phrase="Allahu Akbar" data-meaning="Allah is the Greatest" data-target="33">Allahu Akbar (33)</button>
+            <button class="tasbeeh-preset px-3.5 py-2 rounded-xl text-xs font-medium border border-gold-400/20 bg-emerald-950/70 text-gold-200 hover:border-gold-400/50 transition" data-phrase="SubhaanAllahi wa bi-hamdihi" data-meaning="Glory be to Allah and all praise is due to Him" data-target="100">SubhaanAllahi wa bi-hamdihi (100)</button>
+            <button class="tasbeeh-preset px-3.5 py-2 rounded-xl text-xs font-medium border border-gold-400/20 bg-emerald-950/70 text-gold-200 hover:border-gold-400/50 transition" data-phrase="Astaghfirullah" data-meaning="I seek forgiveness from Allah" data-target="100">Astaghfirullah (100)</button>
+          </div>
+
+          <!-- Custom Target -->
+          <div class="flex items-center justify-center gap-2 text-xs text-gold-200/80">
+            <label for="tasbeeh-custom-target">Custom Target:</label>
+            <input id="tasbeeh-custom-target" type="number" min="1" max="10000" value="33" class="w-20 px-2.5 py-1.5 rounded-lg bg-emerald-950 border border-gold-400/30 text-gold-100 text-center focus:outline-none focus:border-gold-400" />
+            <button id="apply-custom-target" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-gold-200 font-medium transition">Set</button>
+          </div>
+
+          <!-- Animated Ring & Big Tap Button -->
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(212,175,55,0.14)" stroke-width="10" />
+              <circle id="tasbeeh-ring-progress" cx="110" cy="110" r="96" fill="none" stroke="url(#goldRingGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="603.19" class="transition-all duration-200 ease-out" />
+              <defs>
+                <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fcf4d9" />
+                  <stop offset="50%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <button id="tasbeeh-tap-btn" class="absolute inset-5 rounded-full bg-gradient-to-b from-emerald-800 to-emerald-950 border border-gold-400/40 shadow-[0_10px_40px_rgba(0,0,0,0.5)] flex flex-col items-center justify-center gap-1 select-none active:scale-95 transition-transform">
+              <span id="tasbeeh-count-display" class="font-display text-5xl sm:text-6xl font-bold gold-gradient-text leading-none">0</span>
+              <span class="text-xs uppercase tracking-widest text-gold-300/75">of <span id="tasbeeh-target-display">33</span></span>
+              <span class="text-[11px] text-emerald-200/60 mt-1">Tap to Count</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <button id="tasbeeh-reset-btn" class="px-5 py-2.5 rounded-xl border border-gold-400/30 bg-emerald-950/70 hover:bg-emerald-800/80 text-gold-200 text-sm font-medium transition">Reset Counter</button>
+            <div class="text-xs text-gold-200/75">Lifetime Total: <strong id="tasbeeh-lifetime-display" class="text-gold-300">0</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gold-400/15 bg-emerald-950/70 py-5 px-4 text-center text-xs text-gold-200/65">
+      <p>My Daily Companion • Grounded in the Qur'an &amp; Authentic Hadith • All progress saved locally on your device.</p>
+    </footer>
+  </div>
+
+  <!-- FOCUS MODE MODAL -->
+  <div id="focus-modal" class="hidden fixed inset-0 z-50 bg-emerald-950/95 backdrop-blur-xl flex flex-col">
+    <div class="max-w-3xl w-full mx-auto px-4 sm:px-6 py-4 flex items-center justify-between border-b border-gold-400/20">
+      <div class="min-w-0">
+        <p id="focus-section-label" class="text-[11px] uppercase tracking-widest text-gold-300/85 truncate"></p>
+        <h3 id="focus-title" class="font-display text-lg sm:text-xl font-bold text-gold-100 truncate"></h3>
+      </div>
+      <button id="close-focus-btn" class="p-2.5 rounded-xl border border-gold-400/30 bg-emerald-900/70 text-gold-200 hover:bg-gold-400/20 transition" aria-label="Close Focus Mode">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-6 flex items-center justify-center">
+      <div class="max-w-2xl w-full glass-card rounded-3xl p-6 sm:p-8 space-y-5 text-center">
+        <p id="focus-reference" class="inline-block text-xs px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-200"></p>
+        <p id="focus-text" class="scalable-text text-gold-100 font-medium whitespace-pre-line"></p>
+        <div id="focus-telugu-box" class="hidden rounded-2xl bg-emerald-950/70 border border-gold-400/20 p-4 text-left space-y-2">
+          <p class="text-[11px] uppercase tracking-wider text-gold-300/80 font-semibold">Telugu Transliteration</p>
+          <p id="focus-telugu" class="scalable-telugu font-telugu text-gold-100/95 whitespace-pre-line"></p>
+        </div>
+        <div id="focus-meaning-box" class="text-sm text-emerald-100/85 italic scalable-meaning border-t border-gold-400/15 pt-4 whitespace-pre-line"></div>
+
+        <!-- Big Tap-to-Count Button -->
+        <div class="pt-2 flex flex-col items-center gap-3">
+          <button id="focus-count-btn" class="gold-btn w-44 h-44 rounded-full flex flex-col items-center justify-center gap-1 select-none shadow-2xl">
+            <span id="focus-count-num" class="font-display text-4xl font-bold leading-none">0</span>
+            <span class="text-xs font-semibold opacity-80">/ <span id="focus-target-num">1</span></span>
+            <span class="text-[11px] font-bold uppercase tracking-wider mt-1">Tap to Count</span>
+          </button>
+          <div class="flex items-center gap-3">
+            <button id="focus-reset-btn" class="px-3.5 py-1.5 rounded-xl border border-gold-400/30 text-gold-200 text-xs hover:bg-gold-400/15 transition">Reset Count</button>
+            <button id="focus-complete-btn" class="px-3.5 py-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/20 text-emerald-100 text-xs font-semibold hover:bg-emerald-500/30 transition">Mark Completed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto px-4 sm:px-6 py-4 border-t border-gold-400/20 flex items-center justify-between gap-3">
+      <button id="focus-prev-btn" class="px-4 py-2.5 rounded-xl border border-gold-400/30 bg-emerald-900/70 text-gold-200 text-sm font-medium hover:bg-gold-400/15 transition">← Previous</button>
+      <span id="focus-index-label" class="text-xs text-gold-300/80">1 / 1</span>
+      <button id="focus-next-btn" class="px-4 py-2.5 rounded-xl gold-btn text-sm font-semibold">Next →</button>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No browser alert/confirm) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full space-y-4 text-center">
+      <h3 class="font-display text-xl font-bold text-gold-200">Reset Today's Progress?</h3>
+      <p class="text-sm text-emerald-100/80">This will clear today's repetition counts and completed checkmarks. Your bookmarks, font size, and lifetime Tasbeeh count will be kept.</p>
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl border border-gold-400/30 text-gold-200 text-sm hover:bg-emerald-800/70 transition">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-amber-500 text-emerald-950 font-semibold text-sm hover:bg-amber-400 transition">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-2xl bg-emerald-900/95 border border-gold-400/45 text-gold-100 text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-gold-300"></span>
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * DATA: Complete cleaned collection (NO Arabic script anywhere)
+     *************************************************************************/
+    const SECTIONS = [
+      { id: 1, title: "1. Opening Praise & Durood Ibrahimi" },
+      { id: 2, title: "2. Morning & Daily Routine Duas (Subah se Raat tak)" },
+      { id: 3, title: "3. Protection & Refuge Duas (Hifazat ke liye)" },
+      { id: 4, title: "4. Forgiveness, Healing (Shifa), Debt & Health Duas" },
+      { id: 5, title: "5. Qur'anic Duas (Rabbana & Rabbi)" },
+      { id: 6, title: "6. Selected Qur'anic Verses (Complete)" },
+      { id: 7, title: "7. Salah, Qunut & Post-Salah Adhkar" },
+      { id: 8, title: "8. Daily Dhikr Reminders & Recommended Surahs" },
+      { id: 9, title: "9. Closing Personal Dua" }
+    ];
+
+    const DUAS = [
+      // Section 1
+      {
+        id: "s1-1", section: 1,
+        title: "Bismillahir-Rahmanir-Raheem",
+        target: 1,
+        reference: "Opening of the Qur'an",
+        text: "Bismillahir-Rahmanir-Raheem.",
+        meaning: "In the name of Allah, the Most Gracious, the Most Merciful."
+      },
+      {
+        id: "s1-2", section: 1,
+        title: "Alhamdulillahi Rabbil-'Aalameen",
+        target: 1,
+        reference: "Surah Al-Fatihah 1:2",
+        text: "Alhamdulillahi Rabbil-'Aalameen.",
+        meaning: "All praise is due to Allah, Lord of the worlds."
+      },
+      {
+        id: "s1-3", section: 1,
+        title: "Durood Ibrahimi",
+        target: 1,
+        reference: "Sahih al-Bukhari 3370",
+        text: "Allahumma salli 'ala Muhammadin wa 'ala aali Muhammad, kama sallaita 'ala Ibraheema wa 'ala aali Ibrahim, innaka Hameedum-Majeed. Allahumma baarik 'ala Muhammadin wa 'ala aali Muhammad, kama baarakta 'ala Ibraheema wa 'ala aali Ibrahim, innaka Hameedum-Majeed.",
+        meaning: "O Allah, send prayers upon Muhammad and the family of Muhammad, as You sent prayers upon Ibrahim and the family of Ibrahim; indeed, You are Praiseworthy and Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; indeed, You are Praiseworthy and Glorious."
+      },
+
+      // Section 2
+      {
+        id: "s2-1", section: 2,
+        title: "Upon Waking Up",
+        target: 1,
+        reference: "Sahih al-Bukhari 6312",
+        text: "Alhamdu lillaahil-ladhee ahyaanaa ba'da maa amaatanaa wa ilaihin-nushoor.",
+        meaning: "All praise is for Allah who gave us life after having taken it from us, and unto Him is the resurrection."
+      },
+      {
+        id: "s2-2", section: 2,
+        title: "Wearing Clothes",
+        target: 1,
+        reference: "Sunan Abi Dawud 4023",
+        text: "Alhamdu lillaahil-ladhee kasaanee haadhaa (ath-thawba) wa razaqaneehi min ghairi hawlim-minnee wa laa quwwah.",
+        meaning: "All praise is for Allah who has clothed me with this garment and provided it for me, with no power nor might from myself."
+      },
+      {
+        id: "s2-3", section: 2,
+        title: "Entering the Washroom",
+        target: 1,
+        reference: "Sahih al-Bukhari 142",
+        text: "(Bismillah) Allahumma inni a'oodhu bika minal-khubuthi wal-khabaa'ith.",
+        meaning: "O Allah, I seek refuge in You from all evil and evil-doers (male and female devils)."
+      },
+      {
+        id: "s2-4", section: 2,
+        title: "Leaving the Washroom",
+        target: 1,
+        reference: "Sunan Abi Dawud 30",
+        text: "Ghufraanaka.",
+        meaning: "I seek Your forgiveness."
+      },
+      {
+        id: "s2-5", section: 2,
+        title: "Leaving the House",
+        target: 1,
+        reference: "Sunan Abi Dawud 5095",
+        text: "Bismillah, tawakkaltu 'alallah, laa hawla wa laa quwwata illaa billah.",
+        meaning: "In the name of Allah, I place my trust in Allah; there is no power and no strength except through Allah."
+      },
+      {
+        id: "s2-6", section: 2,
+        title: "Entering the House",
+        target: 1,
+        reference: "Sunan Abi Dawud 5096",
+        text: "Bismillaahi walajnaa, wa bismillaahi kharajnaa, wa 'alallahi Rabbinaa tawakkalnaa.",
+        meaning: "In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely. (Then say Assalamu Alaikum.)"
+      },
+      {
+        id: "s2-7", section: 2,
+        title: "Before Eating",
+        target: 1,
+        reference: "Sahih Muslim 2022",
+        text: "Bismillah.\n(If you forget at the start: Bismillaahi fii awwalihi wa aakhirihi.)",
+        meaning: "In the name of Allah. (In the name of Allah at its beginning and its end.)"
+      },
+      {
+        id: "s2-8", section: 2,
+        title: "After Eating",
+        target: 1,
+        reference: "Sunan Abi Dawud 4023",
+        text: "Alhamdu lillaahil-ladhee at'amanaa wa saqaanaa wa ja'alanaa minal-Muslimeen.\n(Also Sunnah: Alhamdu lillaahil-ladhee at'amanee haadhaa wa razaqaneehi min ghairi hawlim-minnee wa laa quwwah.)",
+        meaning: "All praise is for Allah who fed us, gave us drink, and made us Muslims."
+      },
+      {
+        id: "s2-9", section: 2,
+        title: "When Travelling",
+        target: 1,
+        reference: "Surah Az-Zukhruf 43:13-14; Sahih Muslim 1342",
+        text: "Subhaanal-ladhee sakh-khara lanaa haadhaa wa maa kunnaa lahoo muqrineen, wa innaa ilaa Rabbinaa lamunqaliboon.",
+        meaning: "Glory to Him who has subjected this to us, and we could never have accomplished it ourselves; and indeed, to our Lord we will return."
+      },
+      {
+        id: "s2-10", section: 2,
+        title: "Before Sleeping",
+        target: 1,
+        reference: "Sahih al-Bukhari 6324",
+        text: "Bismika Allahumma amootu wa ahyaa.",
+        meaning: "In Your name, O Allah, I die and I live."
+      },
+
+      // Section 3
+      {
+        id: "s3-1", section: 3,
+        title: "Sayyidul Istighfar (Master Supplication for Forgiveness)",
+        target: 1,
+        reference: "Sahih al-Bukhari 6306",
+        text: "Allahumma Anta Rabbee, laa ilaaha illaa Anta, khalaqtanee wa ana 'abduka, wa ana 'alaa 'ahdika wa wa'dika mastata'tu. A'oodhu bika min sharri maa sana'tu, aboo'u laka bini'matika 'alayya, wa aboo'u bidhanbee, faghfir lee fa-innahu laa yaghfirudh-dhunooba illaa Anta.",
+        meaning: "O Allah, You are my Lord; there is no deity worthy of worship except You. You created me and I am Your servant, and I uphold Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me and I acknowledge my sins, so forgive me, for surely no one forgives sins except You."
+      },
+      {
+        id: "s3-2", section: 3,
+        title: "Protection from Evil Eye, Shaitan & Harm",
+        target: 1,
+        reference: "Sahih al-Bukhari 3371; Surah Al-Mu'minun 23:97-98",
+        text: "1. A'oodhu bi-kalimaatillaahit-taammati min kulli shaitaanin wa haammah, wa min kulli 'aynin laammah.\n\n2. Wa min hamazaatish-shayaateeni wa an yahduroon.",
+        telugu: "అవూజు బి కలిమాతిల్లాహిత్-తామ్మతి, మిన్ కుల్లి షైతానిన్ వ హామ్మహ్, వ మిన్ కుల్లి ఐనిన్ లామ్మహ్\n\nవ మిన్ హమజాతిష్-షయాతీన్ వ అన్ యహ్దురూన్",
+        meaning: "I seek refuge in the perfect words of Allah from every devil and poisonous creature, and from every evil eye. And from the incitements of the devils, and lest they be present with me."
+      },
+      {
+        id: "s3-3", section: 3,
+        title: "Protection from Harm in Creation (3x)",
+        target: 3,
+        reference: "Sahih Muslim 2708",
+        text: "A'oodhu bi-kalimaatillaahit-taammaati min sharri maa khalaq.",
+        telugu: "అవూజు బికలిమాతిల్లాహిత్-తామ్మాతి మిన్ షర్రి మా ఖలఖ్",
+        meaning: "I seek refuge in the perfect words of Allah from the evil of what He has created. (Recite 3 times.)"
+      },
+      {
+        id: "s3-4", section: 3,
+        title: "Protection from Sudden Harm (3x Morning & Evening)",
+        target: 3,
+        reference: "Sunan Abi Dawud 5088",
+        text: "Bismillaahil-ladhee laa yadurru ma'asmihee shay'un fil-ardi wa laa fis-samaa', wa Huwas-Samee'ul-'Aleem.",
+        telugu: "బిస్మిల్లాహిల్లాజి లా యదుర్రు మఅ ఇస్మిహీ షైఉన్ ఫిల్-అర్ది వలా ఫిస్-సమా’, వ హువస్-సమీఉల్ ‘అలీమ్",
+        meaning: "In the name of Allah, with whose name nothing can cause harm in the earth or the heavens, and He is the All-Hearing, All-Knowing. (Recite 3 times morning & evening.)"
+      },
+      {
+        id: "s3-5", section: 3,
+        title: "Refuge from Weakness, Debt & Anxiety",
+        target: 1,
+        reference: "Sahih al-Bukhari 6369",
+        text: "Allahumma inni a'oodhu bika minal-'ajzi wal-kasali, wal-jubni wal-bukhli, wal-harami (wa 'adhaabil-qabr), wa a'oodhu bika min ghalabatid-dayni wa qahrir-rijaal.",
+        meaning: "O Allah, I seek refuge in You from incapacity and laziness, cowardice and miserliness, old age, the overpowering of debt, and the oppression of men. (Extended version in Sahih al-Bukhari also includes: wal-qaswah wal-ghaflah — harshness of heart and heedlessness.)"
+      },
+      {
+        id: "s3-6", section: 3,
+        title: "Refuge from Hellfire, Grave & Trials (in Tashahhud)",
+        target: 1,
+        reference: "Sahih Muslim 588",
+        text: "Allahumma inni a'oodhu bika min 'adhaabi jahannam, wa min 'adhaabil-qabr, wa min fitnatil-mahyaa wal-mamaat, wa min sharri fitnatil-maseehid-dajjaal.",
+        meaning: "O Allah, I seek refuge in You from the punishment of Hellfire, the punishment of the grave, the trials of life and death, and the evil of the trial of the Dajjal."
+      },
+      {
+        id: "s3-7", section: 3,
+        title: "Sufficiency Against Worry (7x Morning & Evening)",
+        target: 7,
+        reference: "Surah At-Tawbah 9:129; Sunan Abi Dawud 5081; Surah Aal 'Imran 3:173",
+        text: "HasbiyAllahu laa ilaaha illaa Huwa, 'alayhi tawakkaltu, wa Huwa Rabbul-'Arshil-'Adheem.\n\n(Also anytime: HasbunAllahu wa ni'mal-Wakeel.)",
+        meaning: "Allah is sufficient for me; there is no deity worthy of worship except Him. In Him I put my trust, and He is the Lord of the Mighty Throne. (Short Qur'anic phrase: Allah is sufficient for us, and He is the best Disposer of affairs.)"
+      },
+
+      // Section 4
+      {
+        id: "s4-1", section: 4,
+        title: "Comprehensive Forgiveness & Istighfar",
+        target: 1,
+        reference: "Abu Dawud 1517; Tirmidhi 3577; Sahih al-Bukhari 6307",
+        text: "Astaghfirullaahal-'Adheemal-ladhee laa ilaaha illaa Huwal-Hayyul-Qayyoomu wa atoobu ilayh.\n\n(Shorter: Astaghfirullaaha wa atoobu ilayh.)",
+        meaning: "I seek forgiveness from Allah the Almighty — there is no deity except Him, the Ever-Living, the Self-Subsisting — and I turn to Him in repentance."
+      },
+      {
+        id: "s4-2", section: 4,
+        title: "5-in-1 Dua (Forgiveness, Mercy, Guidance, Well-being & Sustenance)",
+        target: 1,
+        reference: "Sahih Muslim 2697",
+        text: "Allahummaghfir lee, warhamnee, wahdinee, wa 'aafinee, warzuqnee.\n(Also: Rabbighfir lee, warhamnee...)",
+        meaning: "O Allah, forgive me, have mercy on me, guide me, grant me health/well-being, and grant me provision."
+      },
+      {
+        id: "s4-3", section: 4,
+        title: "Dua for Healing (Shifa)",
+        target: 1,
+        reference: "Sahih al-Bukhari 5743",
+        text: "Allahumma Rabban-naas, adh-hibil-ba'sa, ishfi Antash-Shaafee, laa shifaa'a illaa shifaa'uka, shifaa'an laa yughaadiru saqama.",
+        meaning: "O Allah, Lord of mankind, remove the affliction and heal, for You are the Healer. There is no healing except Your healing—a healing that leaves no illness behind."
+      },
+      {
+        id: "s4-4", section: 4,
+        title: "Visiting the Sick (7x)",
+        target: 7,
+        reference: "Sunan Abi Dawud 3106",
+        text: "As'alullaahal-'Adheema Rabbal-'Arshil-'Adheemi an yashfiyaka.",
+        meaning: "I ask Allah the Almighty, Lord of the Mighty Throne, to heal you. (Recite 7 times.)"
+      },
+      {
+        id: "s4-5", section: 4,
+        title: "For Debt Relief & Halal Sustenance",
+        target: 1,
+        reference: "Jami' at-Tirmidhi 3563",
+        text: "Allahummakfinee bihalaalika 'an haraamika, wa aghninee bifadlika 'amman siwaak.",
+        meaning: "O Allah, suffice me with what You have made lawful against what You have made unlawful, and enrich me by Your grace from all besides You."
+      },
+      {
+        id: "s4-6", section: 4,
+        title: "For Health in Body, Hearing & Sight",
+        target: 1,
+        reference: "Sunan Abi Dawud 5090",
+        text: "Allahumma 'aafinee fee badanee, Allahumma 'aafinee fee sam'ee, Allahumma 'aafinee fee basaree, laa ilaaha illaa Anta. Allahumma inni a'oodhu bika minal-kufri wal-faqri, wa a'oodhu bika min 'adhaabil-qabri, laa ilaaha illaa Anta.",
+        meaning: "O Allah, grant me health in my body, hearing, and sight; none has the right to be worshipped except You. O Allah, I seek refuge in You from disbelief, poverty, and the punishment of the grave."
+      },
+      {
+        id: "s4-7", section: 4,
+        title: "Seeking Help in Distress",
+        target: 1,
+        reference: "Jami' at-Tirmidhi 3524",
+        text: "Yaa Hayyu Yaa Qayyoom, bi-rahmatika astagheeth.",
+        meaning: "O Ever-Living, O Sustainer, in Your mercy I seek relief."
+      },
+
+      // Section 5
+      {
+        id: "s5-1", section: 5,
+        title: "Dua of Prophet Yunus (AS)",
+        target: 1,
+        reference: "Surah Al-Anbiya 21:87",
+        text: "Laa ilaaha illaa Anta, Subhaanaka innee kuntu minadh-dhaalimeen.",
+        meaning: "There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers."
+      },
+      {
+        id: "s5-2", section: 5,
+        title: "Dua of Prophet Adam (AS)",
+        target: 1,
+        reference: "Surah Al-A'raf 7:23",
+        text: "Rabbanaa dhalamnaa anfusanaa, wa in lam taghfir lanaa wa tarhamnaa lanakoonanna minal-khaasireen.",
+        meaning: "Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers."
+      },
+      {
+        id: "s5-3", section: 5,
+        title: "Good in Both Worlds",
+        target: 1,
+        reference: "Surah Al-Baqarah 2:201",
+        text: "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adhaaban-naar.",
+        meaning: "Our Lord, give us in this world that which is good and in the Hereafter that which is good and protect us from the punishment of the Fire."
+      },
+      {
+        id: "s5-4", section: 5,
+        title: "Dua of Prophet Musa (AS) for Goodness & Provision",
+        target: 1,
+        reference: "Surah Al-Qasas 28:24",
+        text: "Rabbi innee limaa anzalta ilayya min khayrin faqeer.",
+        meaning: "My Lord, indeed I am, for whatever good You would send down to me, in need."
+      },
+      {
+        id: "s5-5", section: 5,
+        title: "Dua of Prophet Ayyub (AS)",
+        target: 1,
+        reference: "Surah Al-Anbiya 21:83",
+        text: "Rabbee annee massaniyad-durru wa Anta Arhamur-raahimeen.",
+        meaning: "Indeed, adversity has touched me, and You are the Most Merciful of the merciful."
+      },
+      {
+        id: "s5-6", section: 5,
+        title: "For Knowledge",
+        target: 1,
+        reference: "Surah Ta-Ha 20:114",
+        text: "Rabbi zidnee 'ilmaa.",
+        meaning: "My Lord, increase me in knowledge."
+      },
+      {
+        id: "s5-7", section: 5,
+        title: "For Parents",
+        target: 1,
+        reference: "Surah Al-Isra 17:24",
+        text: "Rabbir-hamhumaa kamaa rabbayaanee sagheeraa.",
+        meaning: "My Lord, have mercy upon them as they brought me up when I was small."
+      },
+      {
+        id: "s5-8", section: 5,
+        title: "For Righteous Spouse & Offspring",
+        target: 1,
+        reference: "Surah 37:100, 21:89, 3:38, 25:74",
+        text: "• Surah As-Saffat 37:100: Rabbi hab lee minas-saaliheen.\n• Surah Al-Anbiya 21:89: Rabbi laa tadharnii fardan wa Anta Khayrul-waarithiin.\n• Surah Aal 'Imran 3:38: Rabbi hab lee min ladunka dhurriyyatan tayyibatan, innaka Samee'ud-du'aa.\n• Surah Al-Furqan 25:74: Rabbanaa hab lanaa min azwaajinaa wa dhurriyyaatinaa qurrata a'yunin waj'alnaa lil-muttaqeena imaama.",
+        meaning: "My Lord, grant me righteous offspring. Do not leave me childless, though You are the Best of inheritors. Grant me pure and righteous offspring, indeed You are the Hearer of supplication. Grant us from our spouses and offspring the comfort of our eyes and make us leaders of the righteous."
+      },
+
+      // Section 6
+      {
+        id: "s6-1", section: 6,
+        title: "Ayat-ul-Kursi (Complete)",
+        target: 1,
+        reference: "Surah Al-Baqarah 2:255",
+        text: "Allaahu laa ilaaha illaa Huwal-Hayyul-Qayyoom. Laa ta'khudhuhu sinatun wa laa nawm. Lahu maa fis-samaawaati wa maa fil-ard. Man dhal-ladhee yashfa'u 'indahoo illaa bi-idhnih. Ya'lamu maa bayna aydeehim wa maa khalfahum, wa laa yuheetoona bi-shay'in min 'ilmihee illaa bi-maa shaa'. Wasi'a kursiyyuhus-samaawaati wal-ard, wa laa ya'ooduhu hifdhuhumaa, wa Huwal-'Aliyyul-'Adheem.",
+        meaning: "The Verse of the Throne — Allah! There is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. His Throne extends over the heavens and the earth, and their preservation tires Him not."
+      },
+      {
+        id: "s6-2", section: 6,
+        title: "Last Two Verses of Surah Al-Baqarah (2:285-286)",
+        target: 1,
+        reference: "Sahih al-Bukhari 5009",
+        text: "285. Aamanar-Rasoolu bimaa unzila ilayhi mir-Rabbihee wal-mu'minoon; kullun aamana billaahi wa malaa'ikatihee wa kutubihee wa rusulihee, laa nufarriqu bayna ahadim-mir-rusulih. Wa qaaloo sami'naa wa ata'naa, ghufraanaka Rabbanaa wa ilaykal-maseer.\n\n286. Laa yukallifullaahu nafsan illaa wus'ahaa; lahaa maa kasabat wa 'alayhaa maktasabat. Rabbanaa laa tu'aakhidhnaa in naseenaa aw akhta'naa. Rabbanaa wa laa tahmil 'alaynaa isran kamaa hamaltahoo 'alal-ladheena min qablinaa. Rabbanaa wa laa tuhammilnaa maa laa taaqata lanaa bih. Wa'fu 'annaa, waghfir lanaa, warhamnaa. Anta Mawlaanaa fansurnaa 'alal-qawmil-kaafireen.",
+        meaning: "Whoever recites these last two verses of Surah Al-Baqarah at night, they will be sufficient for him (Sahih al-Bukhari 5009)."
+      },
+
+      // Section 7
+      {
+        id: "s7-1", section: 7,
+        title: "Du'a Qunut (in Witr)",
+        target: 1,
+        reference: "Sunan Abi Dawud 1425",
+        text: "Allahummah-dinee feeman hadayt, wa 'aafinee feeman 'aafayt, wa tawallanee feeman tawallayt, wa baarik lee feemaa a'tayt, wa qinee sharra maa qadayt. Fa innaka taqdee wa laa yuqdaa 'alayk. Wa innahu laa yadhillu man waalayt, (wa laa ya'izzu man 'aadayt). Tabaarakta Rabbanaa wa ta'aalayt.",
+        meaning: "O Allah, guide me among those You have guided, grant me well-being among those You have granted well-being, take me into Your care, bless me in what You have given, and protect me from the evil of what You have decreed."
+      },
+      {
+        id: "s7-2", section: 7,
+        title: "After Every Fard Salah — Step 1: Astaghfirullah (3x)",
+        target: 3,
+        reference: "Sahih Muslim 591",
+        text: "Astaghfirullah.",
+        meaning: "I seek forgiveness from Allah. (Recite 3 times immediately after Salam.)"
+      },
+      {
+        id: "s7-3", section: 7,
+        title: "After Every Fard Salah — Step 2: Allahumma Antas-Salaam",
+        target: 1,
+        reference: "Sahih Muslim 591",
+        text: "Allahumma Antas-Salaam, wa minkas-salaam, tabaarakta Yaa Dhal-Jalaali wal-Ikraam.",
+        meaning: "O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of majesty and honor."
+      },
+      {
+        id: "s7-4", section: 7,
+        title: "After Every Fard Salah — Step 3: Help in Dhikr & Worship",
+        target: 1,
+        reference: "Sunan Abi Dawud 1522",
+        text: "Allahumma a'innee 'alaa dhikrika, wa shukrika, wa husni 'ibaadatika.",
+        meaning: "O Allah, help me to remember You, to give thanks to You, and to worship You in the best of manners."
+      },
+      {
+        id: "s7-5", section: 7,
+        title: "After Every Fard Salah — Step 4: Ayat-ul-Kursi (1x)",
+        target: 1,
+        reference: "Surah Al-Baqarah 2:255",
+        text: "Allaahu laa ilaaha illaa Huwal-Hayyul-Qayyoom. Laa ta'khudhuhu sinatun wa laa nawm. Lahu maa fis-samaawaati wa maa fil-ard. Man dhal-ladhee yashfa'u 'indahoo illaa bi-idhnih. Ya'lamu maa bayna aydeehim wa maa khalfahum, wa laa yuheetoona bi-shay'in min 'ilmihee illaa bi-maa shaa'. Wasi'a kursiyyuhus-samaawaati wal-ard, wa laa ya'ooduhu hifdhuhumaa, wa Huwal-'Aliyyul-'Adheem.",
+        meaning: "Recite once after every obligatory (Fard) prayer."
+      },
+      {
+        id: "s7-6", section: 7,
+        title: "After Every Fard Salah — Step 5: Tasbeeh Fatimah (33/33/33 + 100th)",
+        target: 100,
+        reference: "Sahih Muslim 597",
+        text: "• SubhanAllah (33x)\n• Alhamdulillah (33x)\n• Allahu Akbar (33x)\n• 100th completion:\nLaa ilaaha illallahu wahdahu laa shareeka lahu, lahul-mulku wa lahul-hamdu wa Huwa 'alaa kulli shay'in Qadeer.",
+        meaning: "Glory be to Allah (33), All praise is due to Allah (33), Allah is the Greatest (33), completed with the declaration of Tawheed (100th)."
+      },
+      {
+        id: "s7-7", section: 7,
+        title: "After Fajr & Maghrib — Protection from Hellfire (7x)",
+        target: 7,
+        reference: "Sunan Abi Dawud 5079",
+        text: "Allahumma ajirnee minan-naar.",
+        meaning: "O Allah, protect me from the Hellfire. (Recite 7 times after Fajr and Maghrib.)"
+      },
+
+      // Section 8
+      {
+        id: "s8-1", section: 8,
+        title: "General Dhikr — Core Phrases",
+        target: 1,
+        reference: "Authentic Daily Adhkar",
+        text: "• SubhanAllah (Glory be to Allah)\n• Alhamdulillah (All praise is due to Allah)\n• Laa ilaaha illallah (There is no deity worthy of worship except Allah)\n• Allahu Akbar (Allah is the Greatest)\n• Laa hawla wa laa quwwata illaa billaahil-'Aliyyil-'Adheem (No power or strength except with Allah)",
+        meaning: "Short, powerful phrases of remembrance to keep your tongue moist with dhikr throughout the day."
+      },
+      {
+        id: "s8-2", section: 8,
+        title: "SubhaanAllahi wa bi-hamdihi (100x Daily)",
+        target: 100,
+        reference: "Sahih al-Bukhari 6405",
+        text: "SubhaanAllahi wa bi-hamdihi.",
+        meaning: "Glory be to Allah and all praise is due to Him. (100 times daily.)"
+      },
+      {
+        id: "s8-3", section: 8,
+        title: "SubhaanAllahi wa bi-hamdihi, SubhaanAllahil-'Adheem",
+        target: 1,
+        reference: "Sahih al-Bukhari 6406",
+        text: "SubhaanAllahi wa bi-hamdihi, SubhaanAllahil-'Adheem.",
+        meaning: "Two words light on the tongue, heavy on the scales, beloved to the Most Merciful."
+      },
+      {
+        id: "s8-4", section: 8,
+        title: "Condolence / Patience in Trial",
+        target: 1,
+        reference: "Surah Al-Baqarah 2:156",
+        text: "Innaa lillaahi wa innaa ilayhi raaji'oon.",
+        meaning: "Indeed, we belong to Allah, and indeed to Him we will return."
+      },
+      {
+        id: "s8-5", section: 8,
+        title: "Fasting Reminder (Sehri & Iftar)",
+        target: 1,
+        reference: "Sunan Abi Dawud 2358",
+        text: "• Niyyah for fasting (Sehri) is made in the heart.\n• Iftar: Allahumma laka sumtu wa 'alaa rizqika aftartu.",
+        meaning: "O Allah, for You I have fasted, and with Your provision I have broken my fast."
+      },
+      {
+        id: "s8-6", section: 8,
+        title: "Nightly & Recommended Daily Surahs",
+        target: 1,
+        reference: "Jami' at-Tirmidhi 2892",
+        text: "• Before Sleep (Nightly): Surah As-Sajdah (32) & Surah Al-Mulk (67)\n• Recommended Daily: Surah Yaseen (36) after Fajr & Surah Al-Waqiah (56) after Maghrib.",
+        meaning: "Widely practised daily Surahs; authentic Hadith chains specifically confirm reciting Al-Mulk and As-Sajdah before sleep."
+      },
+
+      // Section 9
+      {
+        id: "s9-1", section: 9,
+        title: "Complete Closing Personal Dua",
+        target: 1,
+        reference: "Personal Supplication",
+        text: "Ya Allah, mere tamaam gunahon ko maaf farma. Ya Allah, mujhe aur meri family ko hidayat de aur Siraat-e-Mustaqeem par chala. Ya Allah, mujhe faidemand ilm, halal rizq, aur nek o saaleh aulad ata farma. Ya Allah, mere walidain par reham farma aur unko bakhsh de. Ya Allah, meri zindagi ko Qur'an aur Sunnah ke mutabiq bana. Ya Allah, humein dunya aur akhirat ki kamyabi naseeb farma, Jahannum se bacha, aur Jannatul Firdaus ata farma. Ya Allah, hamari dua qubool farma. Ameen Ya Rabbal-'Aalameen.",
+        meaning: "A heartfelt closing dua for forgiveness, guidance, beneficial knowledge, halal sustenance, righteous children, parents, success in both worlds, protection from Hellfire, and Jannatul Firdaus."
+      }
+    ];
+
+    /*************************************************************************
+     * STATE & PERSISTENCE (localStorage)
+     *************************************************************************/
+    const STORAGE_KEY = "my_daily_companion_v1";
+
+    const getTodayString = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+
+    const defaultState = {
+      counts: {},
+      completed: {},
+      bookmarks: {},
+      pausedDuaId: null,
+      fontScale: 1,
+      streak: 1,
+      lastDate: getTodayString(),
+      lifetimeTasbeeh: 0,
+      tasbeehCount: 0,
+      tasbeehTarget: 33,
+      tasbeehPhrase: "SubhanAllah",
+      tasbeehMeaning: "Glory be to Allah"
+    };
+
+    let state = { ...defaultState };
+    let activeFilter = "all";
+    let activeSection = "all";
+    let searchQuery = "";
+    let focusIndex = 0;
+    let filteredDuaList = [...DUAS];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...defaultState, ...parsed };
+        }
+        // Simple daily streak check
+        const today = getTodayString();
+        if (state.lastDate !== today) {
+          const prev = new Date(state.lastDate);
+          const now = new Date(today);
+          const diffDays = Math.round((now - prev) / (1000 * 60 * 60 * 24));
+          if (diffDays === 1 && Object.values(state.completed).some(Boolean)) {
+            state.streak = (state.streak || 1) + 1;
+          } else if (diffDays > 1) {
+            state.streak = 1;
+          }
+          state.lastDate = today;
+          saveState();
+        }
+      } catch (err) {
+        console.warn("Could not load saved state:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Could not save state:", err);
+      }
+    }
+
+    /*************************************************************************
+     * UI HELPERS
+     *************************************************************************/
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--dua-font-scale", String(state.fontScale));
+    }
+
+    function getFilteredDuas() {
+      const q = searchQuery.trim().toLowerCase();
+      return DUAS.filter((d) => {
+        if (activeSection !== "all" && String(d.section) !== String(activeSection)) return false;
+        if (activeFilter === "bookmarked" && !state.bookmarks[d.id]) return false;
+        if (activeFilter === "completed" && !state.completed[d.id]) return false;
+        if (activeFilter === "pending" && state.completed[d.id]) return false;
+        if (q) {
+          const hay = `${d.title} ${d.text} ${d.meaning || ""} ${d.telugu || ""} ${d.reference || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateDashboardStats() {
+      const total = DUAS.length;
+      const completedCount = DUAS.filter((d) => state.completed[d.id]).length;
+      const bookmarkCount = DUAS.filter((d) => state.bookmarks[d.id]).length;
+      const pct = total ? Math.round((completedCount / total) * 100) : 0;
+
+      document.getElementById("stat-completed").textContent = completedCount;
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-streak").textContent = state.streak || 1;
+      document.getElementById("stat-tasbeeh").textContent = state.lifetimeTasbeeh || 0;
+      document.getElementById("stat-bookmarks").textContent = bookmarkCount;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("overall-progress-bar").style.width = `${pct}%`;
+      document.getElementById("tasbeeh-lifetime-display").textContent = state.lifetimeTasbeeh || 0;
+
+      // Paused banner
+      const pausedBanner = document.getElementById("paused-banner");
+      const pausedDua = DUAS.find((d) => d.id === state.pausedDuaId);
+      if (pausedDua) {
+        pausedBanner.classList.remove("hidden");
+        document.getElementById("paused-title").textContent = pausedDua.title;
+      } else {
+        pausedBanner.classList.add("hidden");
+      }
+    }
+
+    function renderSectionPills() {
+      const container = document.getElementById("section-pills");
+      const pills = [
+        { id: "all", label: "All Sections" },
+        ...SECTIONS.map((s) => ({ id: String(s.id), label: s.title.split(".")[0] + ". " + s.title.split(". ")[1].split(" (")[0] }))
+      ];
+
+      container.innerHTML = pills
+        .map((p) => {
+          const isActive = String(activeSection) === String(p.id);
+          return `<button data-section="${p.id}" class="section-pill px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition ${
+            isActive
+              ? "bg-gold-400 text-emerald-950 font-semibold shadow"
+              : "bg-emerald-950/65 text-gold-200/80 border border-gold-400/20 hover:border-gold-400/50"
+          }">${p.label}</button>`;
+        })
+        .join("");
+
+      container.querySelectorAll(".section-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSection = btn.dataset.section;
+          renderSectionPills();
+          renderDuas();
+        });
+      });
+    }
+
+    function renderDuas() {
+      filteredDuaList = getFilteredDuas();
+      const container = document.getElementById("duas-container");
+      const emptyState = document.getElementById("empty-state");
+
+      if (!filteredDuaList.length) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      // Group by section
+      const grouped = {};
+      filteredDuaList.forEach((d) => {
+        if (!grouped[d.section]) grouped[d.section] = [];
+        grouped[d.section].push(d);
+      });
+
+      let html = "";
+      Object.keys(grouped)
+        .sort((a, b) => Number(a) - Number(b))
+        .forEach((secId) => {
+          const sec = SECTIONS.find((s) => String(s.id) === String(secId));
+          const items = grouped[secId];
+          html += `
+            <section class="space-y-4">
+              <div class="flex items-center gap-3">
+                <h2 class="font-display text-lg sm:text-xl font-bold gold-gradient-text">${sec ? sec.title : ""}</h2>
+                <div class="flex-1 h-px bg-gradient-to-r from-gold-400/40 to-transparent"></div>
+                <span class="text-xs text-gold-300/75">${items.length} item${items.length > 1 ? "s" : ""}</span>
+              </div>
+              <div class="grid grid-cols-1 gap-4">
+                ${items.map((d) => buildDuaCard(d)).join("")}
+              </div>
+            </section>
+          `;
+        });
+
+      container.innerHTML = html;
+      attachCardEvents();
+    }
+
+    function buildDuaCard(d) {
+      const count = state.counts[d.id] || 0;
+      const done = !!state.completed[d.id];
+      const bookmarked = !!state.bookmarks[d.id];
+      const paused = state.pausedDuaId === d.id;
+      const pct = Math.min(100, Math.round((count / d.target) * 100));
+
+      return `
+        <article id="card-${d.id}" class="glass-card rounded-3xl p-5 sm:p-6 space-y-4 ${done ? "completed-card" : ""} ${paused ? "paused-card" : ""}">
+          <!-- Card Header -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display text-base sm:text-lg font-bold text-gold-100">${d.title}</h3>
+                ${paused ? `<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-400 text-emerald-950 font-bold">Paused Here</span>` : ""}
+              </div>
+              <p class="text-[11px] sm:text-xs text-gold-300/80">${d.reference}</p>
+            </div>
+
+            <!-- Top Action Icons -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-action="bookmark" data-id="${d.id}" class="p-2 rounded-xl border ${bookmarked ? "border-gold-400/70 bg-gold-400/20 text-gold-300" : "border-gold-400/20 bg-emerald-950/60 text-gold-200/60 hover:text-gold-200"} transition" title="${bookmarked ? "Remove bookmark" : "Bookmark this dua"}">
+                <svg class="w-4 h-4" fill="${bookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.5a.56.56 0 0 1 1.04 0l2.125 5.111a.56.56 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.56.56 0 0 0-.182.557l1.285 5.385a.56.56 0 0 1-.84.61l-4.725-2.885a.56.56 0 0 0-.586 0L6.982 20.54a.56.56 0 0 1-.84-.61l1.285-5.386a.56.56 0 0 0-.182-.557l-4.204-3.602a.56.56 0 0 1 .321-.988l5.518-.442a.56.56 0 0 0 .475-.345L11.48 3.5Z" />
+                </svg>
+              </button>
+              <button data-action="pause" data-id="${d.id}" class="p-2 rounded-xl border ${paused ? "border-gold-400 bg-gold-400/25 text-gold-200" : "border-gold-400/20 bg-emerald-950/60 text-gold-200/70 hover:text-gold-200"} transition" title="${paused ? "Clear pause marker" : "Pause here to resume later"}">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
+              <button data-action="focus" data-id="${d.id}" class="p-2 rounded-xl border border-gold-400/20 bg-emerald-950/60 text-gold-200/70 hover:text-gold-200 transition" title="Open Focus Mode">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Transliteration Text -->
+          <div class="rounded-2xl bg-emerald-950/55 border border-gold-400/15 p-4">
+            <p class="scalable-text text-gold-100 font-medium whitespace-pre-line">${d.text}</p>
+          </div>
+
+          <!-- Telugu Line (only where provided) -->
+          ${d.telugu ? `
+            <div class="rounded-2xl bg-emerald-900/45 border border-gold-400/20 p-4 space-y-1.5">
+              <p class="text-[11px] uppercase tracking-wider text-gold-300/80 font-semibold">Telugu Transliteration</p>
+              <p class="scalable-telugu font-telugu text-gold-100/95 whitespace-pre-line">${d.telugu}</p>
+            </div>
+          ` : ""}
+
+          <!-- Meaning -->
+          ${d.meaning ? `<p class="scalable-meaning text-emerald-100/80 italic">${d.meaning}</p>` : ""}
+
+          <!-- Progress bar for repetition -->
+          <div class="w-full h-1.5 rounded-full bg-emerald-950/90 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-gold-400 to-gold-200 transition-all duration-300" style="width: ${pct}%;"></div>
+          </div>
+
+          <!-- Bottom Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2">
+              <button data-action="count" data-id="${d.id}" class="gold-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 select-none">
+                <span>Count</span>
+                <span class="px-2 py-0.5 rounded-lg bg-emerald-950/20 font-mono">${count} / ${d.target}</span>
+              </button>
+              <button data-action="reset-count" data-id="${d.id}" class="px-3 py-2 rounded-xl border border-gold-400/25 bg-emerald-950/60 hover:bg-emerald-800/70 text-gold-200 text-xs transition">
+                Reset
+              </button>
+            </div>
+
+            <button data-action="toggle-complete" data-id="${d.id}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center gap-1.5 ${
+              done
+                ? "border-emerald-400/60 bg-emerald-500/25 text-emerald-100"
+                : "border-gold-400/30 bg-emerald-950/60 text-gold-200 hover:bg-emerald-800/70"
+            }">
+              <svg class="w-4 h-4 ${done ? "check-pop text-emerald-300" : ""}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
+              </svg>
+              <span>${done ? "Completed" : "Mark as Read"}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function attachCardEvents() {
+      document.querySelectorAll("[data-action]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          const dua = DUAS.find((x) => x.id === id);
+          if (!dua) return;
+
+          if (action === "count") {
+            const current = (state.counts[id] || 0) + 1;
+            state.counts[id] = current;
+            state.lifetimeTasbeeh = (state.lifetimeTasbeeh || 0) + 1;
+            if (current >= dua.target && !state.completed[id]) {
+              state.completed[id] = true;
+              showToast(`Completed: ${dua.title}`);
+            }
+            btn.classList.remove("tap-pulse");
+            void btn.offsetWidth;
+            btn.classList.add("tap-pulse");
+            saveState();
+            updateDashboardStats();
+            renderDuas();
+          } else if (action === "reset-count") {
+            state.counts[id] = 0;
+            state.completed[id] = false;
+            saveState();
+            updateDashboardStats();
+            renderDuas();
+          } else if (action === "toggle-complete") {
+            state.completed[id] = !state.completed[id];
+            if (state.completed[id] && (state.counts[id] || 0) < dua.target) {
+              state.counts[id] = dua.target;
+            }
+            saveState();
+            updateDashboardStats();
+            renderDuas();
+          } else if (action === "bookmark") {
+            state.bookmarks[id] = !state.bookmarks[id];
+            showToast(state.bookmarks[id] ? "Added to Bookmarks" : "Removed from Bookmarks");
+            saveState();
+            updateDashboardStats();
+            renderDuas();
+          } else if (action === "pause") {
+            if (state.pausedDuaId === id) {
+              state.pausedDuaId = null;
+              showToast("Pause marker cleared");
+            } else {
+              state.pausedDuaId = id;
+              showToast(`Paused at: ${dua.title}`);
+            }
+            saveState();
+            updateDashboardStats();
+            renderDuas();
+          } else if (action === "focus") {
+            const idx = filteredDuaList.findIndex((x) => x.id === id);
+            openFocusMode(idx >= 0 ? idx : 0);
+          }
+        });
+      });
+    }
+
+    /*************************************************************************
+     * FOCUS MODE
+     *************************************************************************/
+    function openFocusMode(idx) {
+      if (!filteredDuaList.length) filteredDuaList = [...DUAS];
+      focusIndex = Math.max(0, Math.min(idx, filteredDuaList.length - 1));
+      document.getElementById("focus-modal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      renderFocusCard();
+    }
+
+    function closeFocusMode() {
+      document.getElementById("focus-modal").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      renderDuas();
+    }
+
+    function renderFocusCard() {
+      const d = filteredDuaList[focusIndex];
+      if (!d) return;
+      const sec = SECTIONS.find((s) => s.id === d.section);
+      const count = state.counts[d.id] || 0;
+      const done = !!state.completed[d.id];
+
+      document.getElementById("focus-section-label").textContent = sec ? sec.title : "";
+      document.getElementById("focus-title").textContent = d.title;
+      document.getElementById("focus-reference").textContent = d.reference;
+      document.getElementById("focus-text").textContent = d.text;
+      document.getElementById("focus-meaning-box").textContent = d.meaning || "";
+
+      const teluguBox = document.getElementById("focus-telugu-box");
+      if (d.telugu) {
+        teluguBox.classList.remove("hidden");
+        document.getElementById("focus-telugu").textContent = d.telugu;
+      } else {
+        teluguBox.classList.add("hidden");
+      }
+
+      document.getElementById("focus-count-num").textContent = count;
+      document.getElementById("focus-target-num").textContent = d.target;
+      document.getElementById("focus-complete-btn").textContent = done ? "Completed ✓" : "Mark Completed";
+      document.getElementById("focus-index-label").textContent = `${focusIndex + 1} / ${filteredDuaList.length}`;
+    }
+
+    /*************************************************************************
+     * STANDALONE TASBEEH COUNTER
+     *************************************************************************/
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.19
+
+    function renderTasbeeh() {
+      const c = state.tasbeehCount || 0;
+      const t = Math.max(1, state.tasbeehTarget || 33);
+      document.getElementById("tasbeeh-phrase-title").textContent = state.tasbeehPhrase || "SubhanAllah";
+      document.getElementById("tasbeeh-phrase-meaning").textContent = state.tasbeehMeaning || "";
+      document.getElementById("tasbeeh-count-display").textContent = c;
+      document.getElementById("tasbeeh-target-display").textContent = t;
+      document.getElementById("tasbeeh-custom-target").value = t;
+      document.getElementById("tasbeeh-lifetime-display").textContent = state.lifetimeTasbeeh || 0;
+
+      const progress = Math.min(1, c / t);
+      const offset = RING_CIRCUMFERENCE * (1 - progress);
+      document.getElementById("tasbeeh-ring-progress").style.strokeDashoffset = String(offset);
+    }
+
+    function switchMainTab(tab) {
+      const lib = document.getElementById("library-view");
+      const tas = document.getElementById("tasbeeh-view");
+      const tabLib = document.getElementById("tab-library");
+      const tabTas = document.getElementById("tab-tasbeeh");
+
+      if (tab === "tasbeeh") {
+        lib.classList.add("hidden");
+        tas.classList.remove("hidden");
+        tabTas.className = "px-4 py-2 rounded-xl text-sm font-semibold transition gold-btn";
+        tabLib.className = "px-4 py-2 rounded-xl text-sm font-medium transition border border-gold-400/25 bg-emerald-900/50 text-gold-200 hover:bg-emerald-800/70";
+        renderTasbeeh();
+      } else {
+        tas.classList.add("hidden");
+        lib.classList.remove("hidden");
+        tabLib.className = "px-4 py-2 rounded-xl text-sm font-semibold transition gold-btn";
+        tabTas.className = "px-4 py-2 rounded-xl text-sm font-medium transition border border-gold-400/25 bg-emerald-900/50 text-gold-200 hover:bg-emerald-800/70";
+      }
+    }
+
+    function jumpToPausedDua() {
+      switchMainTab("library");
+      if (!state.pausedDuaId) {
+        const firstPending = DUAS.find((d) => !state.completed[d.id]) || DUAS[0];
+        const el = document.getElementById(`card-${firstPending.id}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      activeSection = "all";
+      activeFilter = "all";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      renderSectionPills();
+      renderDuas();
+      setTimeout(() => {
+        const el = document.getElementById(`card-${state.pausedDuaId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 100);
+    }
+
+    /*************************************************************************
+     * FLOATING GOLDEN PARTICLES BACKGROUND
+     *************************************************************************/
+    function initParticles() {
+      const canvas = document.getElementById("particles-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const count = Math.min(45, Math.floor(window.innerWidth / 30));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -Math.random() * 0.28 - 0.08,
+          alpha: Math.random() * 0.45 + 0.12
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(233, 199, 107, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    /*************************************************************************
+     * EVENT LISTENERS & INITIALIZATION
+     *************************************************************************/
+    window.addEventListener("load", () => {
+      loadState();
+      applyFontScale();
+      renderSectionPills();
+      renderDuas();
+      updateDashboardStats();
+      renderTasbeeh();
+      initParticles();
+
+      // Font scale controls
+      document.getElementById("font-inc-btn").addEventListener("click", () => {
+        state.fontScale = Math.min(1.5, Math.round((state.fontScale + 0.1) * 10) / 10);
+        applyFontScale();
+        saveState();
+        showToast(`Font size: ${Math.round(state.fontScale * 100)}%`);
+      });
+      document.getElementById("font-dec-btn").addEventListener("click", () => {
+        state.fontScale = Math.max(0.85, Math.round((state.fontScale - 0.1) * 10) / 10);
+        applyFontScale();
+        saveState();
+        showToast(`Font size: ${Math.round(state.fontScale * 100)}%`);
+      });
+
+      // Tabs
+      document.getElementById("tab-library").addEventListener("click", () => switchMainTab("library"));
+      document.getElementById("tab-tasbeeh").addEventListener("click", () => switchMainTab("tasbeeh"));
+      document.getElementById("nav-tasbeeh-btn").addEventListener("click", () => switchMainTab("tasbeeh"));
+
+      // Resume & Paused banner
+      document.getElementById("resume-reading-btn").addEventListener("click", jumpToPausedDua);
+      document.getElementById("jump-paused-btn").addEventListener("click", jumpToPausedDua);
+      document.getElementById("open-paused-focus-btn").addEventListener("click", () => {
+        filteredDuaList = [...DUAS];
+        const idx = filteredDuaList.findIndex((d) => d.id === state.pausedDuaId);
+        openFocusMode(idx >= 0 ? idx : 0);
+      });
+
+      // Search
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-search-btn");
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle("hidden", !searchQuery);
+        renderDuas();
+      });
+      clearBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        renderDuas();
+      });
+
+      // Filter tabs
+      document.querySelectorAll(".filter-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll(".filter-tab").forEach((b) => {
+            b.className = "filter-tab px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition bg-emerald-950/60 text-emerald-100/80 border border-gold-400/15 hover:border-gold-400/40";
+          });
+          btn.className = "filter-tab px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition bg-gold-400/20 text-gold-200 border border-gold-400/50";
+          renderDuas();
+        });
+      });
+
+      // Focus mode events
+      document.getElementById("close-focus-btn").addEventListener("click", closeFocusMode);
+      document.getElementById("focus-prev-btn").addEventListener("click", () => {
+        focusIndex = (focusIndex - 1 + filteredDuaList.length) % filteredDuaList.length;
+        renderFocusCard();
+      });
+      document.getElementById("focus-next-btn").addEventListener("click", () => {
+        focusIndex = (focusIndex + 1) % filteredDuaList.length;
+        renderFocusCard();
+      });
+      document.getElementById("focus-count-btn").addEventListener("click", (e) => {
+        const d = filteredDuaList[focusIndex];
+        if (!d) return;
+        const c = (state.counts[d.id] || 0) + 1;
+        state.counts[d.id] = c;
+        state.lifetimeTasbeeh = (state.lifetimeTasbeeh || 0) + 1;
+        if (c >= d.target && !state.completed[d.id]) {
+          state.completed[d.id] = true;
+          showToast(`Completed: ${d.title}`);
+        }
+        e.currentTarget.classList.remove("tap-pulse");
+        void e.currentTarget.offsetWidth;
+        e.currentTarget.classList.add("tap-pulse");
+        saveState();
+        updateDashboardStats();
+        renderFocusCard();
+      });
+      document.getElementById("focus-reset-btn").addEventListener("click", () => {
+        const d = filteredDuaList[focusIndex];
+        if (!d) return;
+        state.counts[d.id] = 0;
+        state.completed[d.id] = false;
+        saveState();
+        updateDashboardStats();
+        renderFocusCard();
+      });
+      document.getElementById("focus-complete-btn").addEventListener("click", () => {
+        const d = filteredDuaList[focusIndex];
+        if (!d) return;
+        state.completed[d.id] = !state.completed[d.id];
+        if (state.completed[d.id]) state.counts[d.id] = Math.max(state.counts[d.id] || 0, d.target);
+        saveState();
+        updateDashboardStats();
+        renderFocusCard();
+      });
+
+      // Standalone Tasbeeh events
+      document.getElementById("tasbeeh-tap-btn").addEventListener("click", (e) => {
+        state.tasbeehCount = (state.tasbeehCount || 0) + 1;
+        state.lifetimeTasbeeh = (state.lifetimeTasbeeh || 0) + 1;
+        if (state.tasbeehCount === state.tasbeehTarget) {
+          showToast(`MashaAllah! Reached ${state.tasbeehTarget}x ${state.tasbeehPhrase}`);
+        }
+        e.currentTarget.classList.remove("tap-pulse");
+        void e.currentTarget.offsetWidth;
+        e.currentTarget.classList.add("tap-pulse");
+        saveState();
+        updateDashboardStats();
+        renderTasbeeh();
+      });
+      document.getElementById("tasbeeh-reset-btn").addEventListener("click", () => {
+        state.tasbeehCount = 0;
+        saveState();
+        renderTasbeeh();
+        showToast("Tasbeeh counter reset");
+      });
+      document.querySelectorAll(".tasbeeh-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.tasbeehPhrase = btn.dataset.phrase;
+          state.tasbeehMeaning = btn.dataset.meaning;
+          state.tasbeehTarget = Number(btn.dataset.target);
+          state.tasbeehCount = 0;
+          document.querySelectorAll(".tasbeeh-preset").forEach((b) => {
+            b.className = "tasbeeh-preset px-3.5 py-2 rounded-xl text-xs font-medium border border-gold-400/20 bg-emerald-950/70 text-gold-200 hover:border-gold-400/50 transition";
+          });
+          btn.className = "tasbeeh-preset px-3.5 py-2 rounded-xl text-xs font-semibold border border-gold-400/45 bg-gold-400/20 text-gold-100 transition";
+          saveState();
+          renderTasbeeh();
+        });
+      });
+      document.getElementById("apply-custom-target").addEventListener("click", () => {
+        const val = parseInt(document.getElementById("tasbeeh-custom-target").value, 10);
+        if (val > 0) {
+          state.tasbeehTarget = val;
+          saveState();
+          renderTasbeeh();
+          showToast(`Custom target set to ${val}`);
+        }
+      });
+
+      // Reset Today's Progress confirmation modal
+      const confirmModal = document.getElementById("confirm-modal");
+      document.getElementById("reset-progress-btn").addEventListener("click", () => confirmModal.classList.remove("hidden"));
+      document.getElementById("confirm-cancel-btn").addEventListener("click", () => confirmModal.classList.add("hidden"));
+      document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+        state.counts = {};
+        state.completed = {};
+        saveState();
+        updateDashboardStats();
+        renderDuas();
+        confirmModal.classList.add("hidden");
+        showToast("Today's progress has been reset");
+      });
+    });
+  </script>
+</body>
+</html>
